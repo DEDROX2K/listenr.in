@@ -1,0 +1,495 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#a9c4e6">
+<title>Listenr</title>
+<meta name="description" content="UI prototype: Listenr app home screen.">
+<link rel="icon" type="image/png" sizes="32x32" href="images/listenr/favicon-32.png">
+<link rel="apple-touch-icon" href="images/listenr/apple-touch-icon.png">
+<link rel="manifest" href="listenr.webmanifest">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Listenr">
+<meta property="og:title" content="Listenr">
+<meta property="og:description" content="Someone to listen. When you need it. A safe, judgment-free space to feel a little lighter.">
+<meta property="og:url" content="https://dedrox2k.github.io/dedrox/LISTENR.html">
+<meta property="og:image" content="https://dedrox2k.github.io/dedrox/images/listenr/og-card.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Listenr logo on a soft dusk sky: Someone to listen. When you need it.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://dedrox2k.github.io/dedrox/images/listenr/og-card.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible+Next:wght@400;500;700&family=Atkinson+Hyperlegible:wght@400;700&family=Lora:wght@500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://unpkg.com/@phosphor-icons/web@2.1.1/src/regular/style.css">
+<link rel="stylesheet" href="https://unpkg.com/@phosphor-icons/web@2.1.1/src/fill/style.css">
+<link rel="stylesheet" href="listenr-app.css">
+<style>
+  /* ---------- Hero ---------- */
+  .hero {
+    position: relative;
+    min-height: 100vh;
+    display: flex; flex-direction: column; justify-content: flex-end; align-items: center;
+    padding: 0 28px 72px;
+    text-align: center;
+    color: #fff;
+    isolation: isolate;
+    background: url("images/bg13.jpg") center / cover no-repeat, #a9c4e6;
+    justify-content: center;
+    }
+  /* Eases off into the page colour at the bottom, as on the website */
+  .hero::after { content: ""; position: absolute; left: 0; right: 0; bottom: 0; z-index: -1; height: 200px; pointer-events: none; background: linear-gradient(180deg, rgba(251, 246, 240, 0), var(--cream)); }
+  @media (min-width: 560px) { .hero { min-height: 700px; } }
+  .hero::before {
+    content: "";
+    position: absolute; inset: -20%;
+    z-index: -1;
+    background:
+      radial-gradient(40% 30% at 30% 30%, rgba(255,255,255,.22), transparent 70%),
+      radial-gradient(35% 25% at 75% 60%, rgba(214, 230, 210, .35), transparent 70%);
+    filter: blur(20px);
+    animation: drift 26s var(--ease-soft) infinite alternate;
+    will-change: transform;
+  }
+  @keyframes drift { to { transform: translate3d(6%, -4%, 0) scale(1.08); } }
+  .hero-copy {
+    display: flex; flex-direction: column; align-items: center;
+    transform: translate3d(0, calc(var(--p, 0) * -60px), 0);
+    opacity: calc(1 - var(--p, 0) * 1.1);
+    will-change: transform, opacity;
+  }
+  .greet { display: inline-flex; align-items: center; gap: 6px; font-size: 14px; color: rgba(255,255,255,.9); margin-bottom: 12px; }
+  .greet i { font-size: 17px; }
+  .hero h1 {
+    font-family: "Lora", Georgia, serif;
+    font-size: clamp(36px, 10.5vw, 46px);
+    line-height: 1.04;
+    font-weight: 400;
+    max-width: 12ch;
+    text-wrap: balance;
+    text-shadow: 0 2px 24px rgba(40, 60, 70, .2);
+  }
+  .hero p.sub { margin-top: 10px; max-width: 28ch; font-size: 15px; color: rgba(255,255,255,.88); }
+  /* Same cream button as the website hero: green serif text */
+  .cream-btn { margin-top: 26px; height: 54px; padding: 0 32px; display: inline-flex; align-items: center; border-radius: 999px; font-family: "Lora", Georgia, serif; font-size: 18px; color: var(--sea-deep); background: #fdf8f4; box-shadow: 0 10px 30px rgba(40, 60, 70, .08); transition: transform .9s var(--ease); }
+  .cream-btn:active { transform: scale(.97); transition-duration: .2s; }
+  .hero .pill.big { margin-top: 22px; }
+  .ghost { margin-top: 12px; display: inline-flex; align-items: center; gap: 5px; font-size: 14px; color: rgba(255,255,255,.85); }
+
+  /* ---------- Sections ---------- */
+  .reviews .eyebrow i, .breathe .eyebrow i { color: #fff; }
+
+  /* Up next — a card where the hero's blue fades into the page */
+  .upnext {
+    padding: 56px 12px 0;
+    background: linear-gradient(180deg, #7f9fcf 0px, #bdd0e6 40px, #ebeee9 90px, var(--cream) 150px);
+  }
+  .card { border-radius: 26px; padding: 16px; background: #fff; }
+  .k { display: flex; align-items: center; justify-content: space-between; gap: 8px; font-size: 12px; letter-spacing: .05em; text-transform: uppercase; color: var(--ink-soft); }
+  .tag { display: inline-flex; align-items: center; gap: 5px; font-size: 12px; padding: 4px 9px; border-radius: 999px; white-space: nowrap; text-transform: none; letter-spacing: 0; }
+  .tag.pink { color: var(--pink-deep); background: var(--pink-soft); }
+  .tag .live { width: 6px; height: 6px; border-radius: 50%; background: var(--pink-deep); animation: blink 2.4s var(--ease-soft) infinite; }
+  @keyframes blink { 50% { opacity: .3; } }
+  .who { display: flex; align-items: center; gap: 12px; margin-top: 12px; }
+  .who-name { display: block; font-weight: 700; }
+  .who-meta { display: block; font-size: 13px; color: var(--ink-soft); }
+  .acts { display: flex; gap: 8px; margin-top: 14px; }
+  .acts .join { flex: 1; justify-content: center; background: var(--sea); border-color: var(--sea); color: #fff; }
+  .ib {
+    width: 40px; height: 40px; border-radius: 50%;
+    display: grid; place-items: center;
+    font-size: 18px;
+    color: var(--sea-deep);
+    background: var(--sea-mist);
+    transition: transform .8s var(--ease), background .8s var(--ease);
+  }
+  .ib:active { transform: scale(.9); transition-duration: .2s; }
+
+  /* Free today */
+  .strip { display: flex; gap: 14px; margin: 14px -20px 0; padding: 4px 20px 4px; overflow-x: auto; scroll-snap-type: x mandatory; scroll-padding: 0 20px; scrollbar-width: none; overscroll-behavior-x: contain; }
+  .strip::-webkit-scrollbar { display: none; }
+  .person { position: relative; flex: none; width: 60px; scroll-snap-align: start; text-align: center; }
+  .person > a { display: block; }
+  .person .avatar { width: 56px; height: 56px; font-size: 16px; margin: 0 auto; transition: transform .9s var(--ease); }
+  .person > a:active .avatar { transform: scale(.94); transition-duration: .2s; }
+  .person .online { position: absolute; top: 43px; left: 45px; width: 11px; height: 11px; border-radius: 50%; background: var(--pink-deep); border: 2px solid var(--cream); }
+  .p-name { display: block; margin-top: 6px; font-size: 13px; font-weight: 500; }
+  .p-slot { display: block; font-size: 11px; color: var(--ink-soft); }
+  .fav {
+    position: absolute; top: -3px; right: -5px;
+    width: 24px; height: 24px; border-radius: 50%;
+    display: grid; place-items: center;
+    font-size: 13px;
+    color: var(--ink-soft);
+    background: #fff;
+    border: 1px solid var(--line);
+  }
+  .fav i { grid-area: 1 / 1; transition: opacity .4s var(--ease-soft), transform .8s var(--ease); }
+  .fav .ph-fill { color: var(--sea); opacity: 0; transform: scale(.4); }
+  .fav[aria-pressed="true"] .ph { opacity: 0; }
+  .fav[aria-pressed="true"] .ph-fill { opacity: 1; transform: none; }
+  .fav.pop { animation: pop .7s var(--ease); }
+  @keyframes pop { 30% { transform: scale(1.3); } }
+
+  /* Steps: an open timeline, no boxes */
+  .flow { list-style: none; margin-top: 16px; }
+  .flow li { position: relative; display: grid; grid-template-columns: 38px 1fr; gap: 12px; padding-bottom: 18px; }
+  .flow li:last-child { padding-bottom: 0; }
+  .flow li:not(:last-child)::before {
+    content: "";
+    position: absolute; left: 18px; top: 44px; bottom: 2px;
+    border-left: 1.5px dashed var(--pink);
+    transform-origin: top; transform: scaleY(0);
+    transition: transform 1.6s var(--ease) .4s;
+  }
+  .flow li.in::before { transform: scaleY(1); }
+  .flow .ico { width: 38px; height: 38px; border-radius: 50%; display: grid; place-items: center; font-size: 19px; color: var(--pink-deep); background: var(--pink-soft); }
+  .flow h3 { font-size: 15px; font-weight: 700; margin-top: 1px; }
+  .flow p { color: var(--ink-soft); font-size: 14px; }
+
+  /* Reviews — a sky-pink band, like the old site's colour band */
+  .reviews {
+    margin-top: 40px;
+    padding: 64px 20px 72px;
+    text-align: center;
+    color: #fff;
+    background:
+      radial-gradient(90% 60% at 20% 30%, rgba(255,255,255,.16), transparent 70%),
+      linear-gradient(180deg, var(--cream) 0%, #dbe6f0 18%, #b3c7e6 60%, #a998d4 100%);
+  }
+  .reviews .eyebrow { color: #fff; }
+  .quote-track { position: relative; min-height: 132px; margin-top: 14px; }
+  .quote {
+    position: absolute; inset: 0;
+    display: flex; flex-direction: column; align-items: center; justify-content: center;
+    opacity: 0; transform: translate3d(0, 14px, 0); filter: blur(6px);
+    transition: opacity 1.2s var(--ease-soft), transform 1.6s var(--ease), filter 1.2s var(--ease-soft);
+  }
+  .quote.is-active { opacity: 1; transform: none; filter: blur(0); transition-delay: .25s; }
+  .quote blockquote { font-family: "Lora", Georgia, serif; font-size: 20px; line-height: 1.3; font-weight: 500; max-width: 19ch; text-wrap: balance; text-shadow: 0 1px 16px rgba(80, 70, 130, .2); }
+  .quote cite { margin-top: 10px; font-style: normal; font-size: 13px; color: rgba(255,255,255,.85); }
+  .dots { display: flex; justify-content: center; gap: 6px; margin-top: 8px; }
+  .dots button { width: 7px; height: 7px; border-radius: 999px; background: rgba(255,255,255,.45); transition: width 1s var(--ease), background 1s var(--ease); }
+  .dots button[aria-current="true"] { width: 20px; background: #fff; }
+
+  /* Topics — continues out of the pink band */
+  .topics { background: linear-gradient(180deg, #a998d4 0, #d4dcf0 60px, #f1eef5 120px, var(--cream) 190px); padding-top: 72px; }
+  .chips { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 14px; }
+  .chip { height: 38px; padding: 0 14px 0 11px; font-size: 14px; }
+  .chip i { color: var(--pink-deep); transition: color .9s var(--ease); }
+  .chip[aria-pressed="true"] { background: var(--pink-deep); border-color: var(--pink-deep); color: #fff; }
+  .chip[aria-pressed="true"] i { color: #fff; }
+  .chip-note { margin-top: 12px; min-height: 42px; font-size: 14px; color: var(--ink-soft); transition: opacity .5s var(--ease-soft), transform .9s var(--ease), filter .5s var(--ease-soft); }
+  .chip-note.out { opacity: 0; transform: translate3d(0, 6px, 0); filter: blur(4px); }
+
+  /* Breathe — a sea-blue band with the glass orb */
+  .breathe {
+    margin-top: 32px;
+    padding: 64px 20px 64px;
+    text-align: center;
+    color: #fff;
+    background:
+      radial-gradient(80% 50% at 80% 30%, rgba(220, 235, 215, .55), transparent 70%),
+      linear-gradient(180deg, var(--cream) 0%, #d6e6d4 22%, #a9c4e6 60%, #8aa6d4 100%);
+  }
+  .breathe .eyebrow { color: #fff; }
+  .breathe .h2 { color: #fff; }
+  .orb { position: relative; width: 150px; height: 150px; margin: 22px auto 0; display: grid; place-items: center; }
+  .orb::before, .orb::after {
+    content: ""; position: absolute; inset: 0; border-radius: 50%;
+    background: radial-gradient(circle at 35% 30%, rgba(255,255,255,.55), rgba(255,255,255,.12) 70%);
+    border: 1px solid rgba(255,255,255,.45);
+    -webkit-backdrop-filter: blur(8px); backdrop-filter: blur(8px);
+    transform: scale(var(--s, .62));
+    transition: transform 4s cubic-bezier(.37, 0, .63, 1);
+    will-change: transform;
+  }
+  .orb::after { inset: -14px; opacity: .4; transition-delay: .2s; }
+  .orb.inhale { --s: 1; }
+  .orb-label { position: relative; z-index: 1; font-size: 15px; font-weight: 500; transition: opacity .6s var(--ease-soft); }
+  .orb-label.out { opacity: 0; }
+  .breathe .pill { margin-top: 18px; }
+
+  /* FAQ — hairlines */
+  .faq { background: linear-gradient(180deg, #8aa6d4 0, #cfdcea 40px, #eef0ec 90px, var(--cream) 150px); padding-top: 64px; }
+  .faq-list { margin-top: 6px; }
+  .faq details { border-bottom: 1px solid var(--line); overflow: hidden; }
+  .faq summary { list-style: none; display: flex; align-items: center; justify-content: space-between; gap: 16px; padding: 14px 0; font-size: 15px; font-weight: 500; cursor: pointer; }
+  .faq summary::-webkit-details-marker { display: none; }
+  .faq summary i { flex: none; font-size: 16px; color: var(--ink-soft); transition: transform 1s var(--ease); }
+  .faq details.is-open summary i { transform: rotate(135deg); }
+  .faq .answer { padding: 0 0 16px; color: var(--ink-soft); font-size: 14px; transition: opacity .8s var(--ease-soft), transform 1s var(--ease); }
+  .faq details:not(.is-open) .answer { opacity: 0; transform: translate3d(0, -6px, 0); }
+
+  .crisis { display: flex; gap: 10px; align-items: flex-start; padding: 28px 20px 0; font-size: 13px; color: var(--ink-soft); }
+  .crisis i { flex: none; font-size: 19px; color: var(--pink-deep); margin-top: 1px; }
+  .crisis a { color: var(--ink); font-weight: 700; }
+  .fine { padding: 14px 20px calc(var(--tabbar-h) + 40px + var(--safe-b)); font-size: 11px; color: var(--ink-faint); }
+</style>
+</head>
+<body data-tab="home">
+<div class="app">
+
+  <div class="appbar" id="appbar">
+    <a class="round intro" href="#top" aria-label="Listenr home"><span class="logo-mark"></span></a>
+    <button class="round intro" style="--d:1" id="bell" aria-label="Notifications, 1 new"><i class="ph ph-bell"></i><span class="dot"></span></button>
+  </div>
+
+  <header class="hero" id="top" data-sky="16">
+    <div class="hero-copy" id="heroCopy">
+      <p class="greet intro" style="--d:2"><i class="ph ph-sun-horizon" id="greetIcon"></i><span id="greet">Good evening, Riya</span></p>
+      <h1 class="intro" style="--d:3">Someone to listen. When you need it.</h1>
+      <!-- <p class="sub intro" style="--d:4">A safe, judgment-free space to feel a little lighter.</p> -->
+      <a class="cream-btn intro" style="--d:5" href="LISTENR-book.html">Talk to Listener</a>
+      <!-- <a class="ghost intro" style="--d:6" href="#breathe"><i class="ph ph-wind"></i>or take a breather</a> -->
+    </div>
+  </header>
+
+  <div class="upnext">
+    <section class="card reveal" aria-label="Up next">
+      <p class="k">Up next <span class="tag pink"><span class="live"></span><span id="nCount">in 2d</span></span></p>
+      <a class="who" href="LISTENR-bookings.html?open=next">
+        <span class="avatar">AN</span>
+        <span><span class="who-name">Annanya Nair</span><span class="who-meta" id="nWhen">Thu 12 Nov · 8:00 – 8:45 am</span></span>
+      </a>
+      <div class="acts">
+        <a class="pill join" href="LISTENR-call.html?with=Annanya%20Nair"><i class="ph ph-phone"></i>Join</a>
+        <a class="ib" href="LISTENR-book.html" aria-label="Reschedule"><i class="ph ph-arrows-clockwise"></i></a>
+        <button class="ib" data-msg="Added to your calendar" data-icon="calendar-check" aria-label="Add to calendar"><i class="ph ph-calendar-plus"></i></button>
+        <a class="ib" href="LISTENR-bookings.html?open=next" aria-label="Add a note"><i class="ph ph-note-pencil"></i></a>
+      </div>
+    </section>
+  </div>
+
+  <section class="section reveal" aria-labelledby="freeH">
+    <span class="eyebrow"><i class="ph ph-users-three"></i>Listeners</span>
+    <div class="head">
+      <h2 class="h2" id="freeH">Free today</h2>
+      <a class="more" href="LISTENR-listeners.html">All <i class="ph ph-caret-right"></i></a>
+    </div>
+    <div class="strip" id="strip"></div>
+  </section>
+
+  <section class="section" aria-labelledby="howH">
+    <span class="eyebrow reveal"><i class="ph ph-path"></i>How it works</span>
+    <h2 class="h2 reveal" id="howH">Lighter in three small steps</h2>
+    <ol class="flow" data-stagger>
+      <li class="reveal"><span class="ico"><i class="ph ph-calendar-check"></i></span><div><h3>Pick a time</h3><p>Any slot that feels right.</p></div></li>
+      <li class="reveal"><span class="ico"><i class="ph ph-handshake"></i></span><div><h3>We match you</h3><p>With the best listener free then.</p></div></li>
+      <li class="reveal"><span class="ico"><i class="ph ph-ear"></i></span><div><h3>Feel heard</h3><p>A private call, at your pace.</p></div></li>
+    </ol>
+  </section>
+
+  <section class="reviews" aria-roledescription="carousel" aria-label="Anonymous reviews">
+    <span class="eyebrow light reveal"><i class="ph ph-quotes"></i>Anonymous reviews</span>
+    <div class="quote-track">
+      <figure class="quote is-active"><blockquote>“Venting to a listener made me feel like someone heard me out.”</blockquote><cite>Career</cite></figure>
+      <figure class="quote"><blockquote>“No advice, no judgment. The knot finally loosened.”</blockquote><cite>Relationships</cite></figure>
+      <figure class="quote"><blockquote>“I left clearer than I’ve felt in weeks.”</blockquote><cite>Loneliness</cite></figure>
+    </div>
+    <div class="dots">
+      <button aria-label="Review 1" aria-current="true"></button>
+      <button aria-label="Review 2"></button>
+      <button aria-label="Review 3"></button>
+    </div>
+  </section>
+
+  <section class="section topics" aria-labelledby="aloneH">
+    <span class="eyebrow reveal"><i class="ph ph-hand-heart"></i>You are not alone</span>
+    <h2 class="h2 reveal" id="aloneH">Whatever you’re carrying, it’s okay</h2>
+    <div class="chips" role="group" aria-label="Topics" data-stagger>
+      <button class="pill chip reveal" aria-pressed="true" data-note="Deadlines, expectations, the next step. Talk it through before it piles up."><i class="ph ph-briefcase"></i>Career</button>
+      <button class="pill chip reveal" aria-pressed="false" data-note="When the room feels quiet, a voice on the other end can help."><i class="ph ph-moon-stars"></i>Loneliness</button>
+      <button class="pill chip reveal" aria-pressed="false" data-note="Partners, family, friends. Untangle what’s hard to say out loud."><i class="ph ph-heart"></i>Relationships</button>
+      <button class="pill chip reveal" aria-pressed="false" data-note="No topic is too small. If it’s on your mind, it’s worth saying."><i class="ph ph-leaf"></i>Anything else</button>
+    </div>
+    <p class="chip-note" id="chipNote">Deadlines, expectations, the next step. Talk it through before it piles up.</p>
+  </section>
+
+  <section class="breathe" id="breathe" aria-labelledby="breatheH">
+    <span class="eyebrow light reveal"><i class="ph ph-wind"></i>Breathe</span>
+    <h2 class="h2 reveal" id="breatheH">It’s alright. Everything is alright.</h2>
+    <div class="orb" id="orb" aria-live="polite"><span class="orb-label" id="orbLabel">Ready</span></div>
+    <button class="pill on-color" id="breatheBtn"><i class="ph ph-play"></i><span>Start breathing</span></button>
+  </section>
+
+  <section class="section faq" aria-labelledby="faqH">
+    <span class="eyebrow reveal"><i class="ph ph-question"></i>FAQ</span>
+    <h2 class="h2 reveal" id="faqH">Questions</h2>
+    <div class="faq-list">
+      <details class="reveal" open>
+        <summary>What does a session feel like? <i class="ph ph-plus"></i></summary>
+        <div class="answer">You do most of the talking. Your listener doesn’t give advice; they help you untangle your thoughts.</div>
+      </details>
+      <details class="reveal">
+        <summary>How many sessions do I need? <i class="ph ph-plus"></i></summary>
+        <div class="answer">As many or as few as you like.</div>
+      </details>
+      <details class="reveal">
+        <summary>Are sessions confidential? <i class="ph ph-plus"></i></summary>
+        <div class="answer">Yes. Calls are private and never recorded.</div>
+      </details>
+      <details class="reveal">
+        <summary>Is this therapy? <i class="ph ph-plus"></i></summary>
+        <div class="answer">No. Listening sessions don’t diagnose or treat. They give you room to be heard.</div>
+      </details>
+    </div>
+  </section>
+
+  <p class="crisis reveal"><i class="ph ph-lifebuoy"></i><span>Not an emergency service. In crisis, call <a href="tel:112">112</a> or Tele-MANAS <a href="tel:14416">14416</a>.</span></p>
+  <p class="fine">UI prototype · © 2025–26 Listenr</p>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/lenis@1.1.13/dist/lenis.min.js"></script>
+<script src="listenr-app.js"></script>
+<script>
+  const { lenis, toast, reduceMotion } = window.Listenr;
+  const DAYS = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'];
+  const MONTHS = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
+  const now = new Date();
+  const initials = n => n.split(' ').map(w => w[0]).join('');
+
+  // Greeting by time of day
+  const hr = now.getHours();
+  const [greet, icon] = hr < 5 ? ['Still up', 'moon-stars'] : hr < 12 ? ['Good morning', 'sun'] : hr < 17 ? ['Good afternoon', 'sun-dim'] : ['Good evening', 'sun-horizon'];
+  document.getElementById('greet').textContent = `${greet}, Riya`;
+  document.getElementById('greetIcon').className = `ph ph-${icon}`;
+
+  // App bar firms up once it leaves the hero
+  const appbar = document.getElementById('appbar');
+  new IntersectionObserver(([e]) => appbar.classList.toggle('scrolled', !e.isIntersecting), { rootMargin: '-80px 0px 0px 0px' })
+    .observe(document.querySelector('.hero'));
+  document.getElementById('bell').addEventListener('click', () => toast('Annanya confirmed your call', 'bell'));
+
+  // Hero copy lifts and fades as you scroll away
+  const heroCopy = document.getElementById('heroCopy');
+  const heroH = () => document.querySelector('.hero').offsetHeight;
+  function heroProgress() {
+    const p = Math.min(Math.max(window.scrollY / (heroH() * 0.7), 0), 1);
+    heroCopy.style.setProperty('--p', (p * p * (3 - 2 * p)).toFixed(4));
+  }
+  if (!reduceMotion) {
+    if (lenis) lenis.on('scroll', heroProgress); else addEventListener('scroll', heroProgress, { passive: true });
+  }
+
+  // Up next: a call two days out, with a live countdown
+  const call = new Date(now); call.setDate(call.getDate() + 2); call.setHours(8, 0, 0, 0);
+  document.getElementById('nWhen').textContent = `${DAYS[call.getDay()]} ${call.getDate()} ${MONTHS[call.getMonth()]} · 8:00 – 8:45 am`;
+  function countdown() {
+    const m = Math.max(0, Math.round((call - Date.now()) / 60000));
+    const d = Math.floor(m / 1440), h = Math.floor((m % 1440) / 60), mm = m % 60;
+    document.getElementById('nCount').textContent = 'in ' + (d ? `${d}d ${h}h` : h ? `${h}h ${mm}m` : `${mm} min`);
+  }
+  countdown(); setInterval(countdown, 30000);
+  document.querySelectorAll('[data-msg]').forEach(b => b.addEventListener('click', () => toast(b.dataset.msg, b.dataset.icon)));
+
+  // Free today: next slots from the coming hour; late in the evening it rolls over to tomorrow
+  const PEOPLE = [['Kavya Iyer', true], ['Rohan Mehta', false], ['Diya Sharma', true], ['Tara Menon', false], ['Kabir Joshi', true], ['Sana Qureshi', false]];
+  const base = new Date(now); base.setMinutes(base.getMinutes() < 30 ? 30 : 60, 0, 0); base.setHours(Math.max(base.getHours() + 1, 9));
+  if (base.getHours() >= 18 || base.getDate() !== now.getDate()) {
+    base.setTime(now.getTime()); base.setDate(now.getDate() + 1); base.setHours(9, 0, 0, 0);
+    document.getElementById('freeH').textContent = 'Free tomorrow';
+  }
+  const fmt = d => `${d.getHours() % 12 || 12}:${String(d.getMinutes()).padStart(2, '0')} ${d.getHours() < 12 ? 'am' : 'pm'}`;
+  // Saved listeners are shared with the Listeners screen
+  let favs = new Set();
+  try { favs = new Set(JSON.parse(localStorage.getItem('listenr-favs') || '[]')); } catch {}
+  document.getElementById('strip').replaceChildren(...PEOPLE.map(([name, online], i) => {
+    const slot = new Date(base.getTime() + i * 45 * 60000);
+    const id = name.toLowerCase().replace(/\s+/g, '-');
+    const el = document.createElement('div');
+    el.className = 'person';
+    el.innerHTML = `
+      <a href="LISTENR-listeners.html?open=${id}" aria-label="${name}">
+        <span class="avatar">${initials(name)}</span>
+        ${online ? '<span class="online" title="Online now"></span>' : ''}
+        <span class="p-name">${name.split(' ')[0]}</span>
+        <span class="p-slot">${fmt(slot)}</span>
+      </a>
+      <button class="fav" aria-pressed="${favs.has(id)}" aria-label="Save ${name}"><i class="ph ph-heart"></i><i class="ph-fill ph-heart"></i></button>`;
+    const fav = el.querySelector('.fav');
+    fav.addEventListener('click', () => {
+      const on = fav.getAttribute('aria-pressed') !== 'true';
+      fav.setAttribute('aria-pressed', on);
+      on ? favs.add(id) : favs.delete(id);
+      try { localStorage.setItem('listenr-favs', JSON.stringify([...favs])); } catch {}
+      fav.classList.remove('pop'); fav.offsetWidth; fav.classList.add('pop');
+      toast(on ? `${name.split(' ')[0]} saved to favourites` : `Removed ${name.split(' ')[0]}`, 'heart');
+    });
+    return el;
+  }));
+
+  // Reviews
+  const quotes = [...document.querySelectorAll('.quote')];
+  const dots = [...document.querySelectorAll('.dots button')];
+  let qi = 0, qTimer;
+  function showQuote(i) {
+    qi = i;
+    quotes.forEach((q, n) => q.classList.toggle('is-active', n === i));
+    dots.forEach((d, n) => d.setAttribute('aria-current', n === i));
+  }
+  function autoplay() { clearInterval(qTimer); qTimer = setInterval(() => showQuote((qi + 1) % quotes.length), 6500); }
+  dots.forEach((d, n) => d.addEventListener('click', () => { showQuote(n); autoplay(); }));
+  autoplay();
+
+  // Topics
+  const chips = document.querySelectorAll('.chip');
+  const note = document.getElementById('chipNote');
+  let noteTimer;
+  chips.forEach(c => c.addEventListener('click', () => {
+    if (c.getAttribute('aria-pressed') === 'true') return;
+    chips.forEach(o => o.setAttribute('aria-pressed', o === c));
+    clearTimeout(noteTimer);
+    note.classList.add('out');
+    noteTimer = setTimeout(() => { note.textContent = c.dataset.note; note.classList.remove('out'); }, 420);
+  }));
+
+  // FAQ: animate height instead of snapping
+  document.querySelectorAll('.faq details').forEach(d => {
+    const summary = d.querySelector('summary');
+    let anim = null;
+    if (d.open) d.classList.add('is-open');
+    summary.addEventListener('click', e => {
+      e.preventDefault();
+      if (reduceMotion) { d.open = !d.open; d.classList.toggle('is-open', d.open); return; }
+      const start = d.offsetHeight;
+      const closing = d.classList.contains('is-open');
+      if (anim) anim.cancel();
+      if (!closing) d.open = true;
+      d.classList.toggle('is-open', !closing);
+      const end = closing ? summary.offsetHeight + 1 : d.scrollHeight;
+      anim = d.animate({ height: [start + 'px', end + 'px'] }, { duration: closing ? 700 : 900, easing: 'cubic-bezier(.16, 1, .3, 1)' });
+      anim.onfinish = () => { if (closing) d.open = false; anim = null; };
+    });
+  });
+
+  // Breathing orb: 4s in, 4s out, easing back to rest when stopped
+  const orb = document.getElementById('orb');
+  const label = document.getElementById('orbLabel');
+  const btn = document.getElementById('breatheBtn');
+  let bTimer = null;
+  function setLabel(text) {
+    label.classList.add('out');
+    setTimeout(() => { label.textContent = text; label.classList.remove('out'); }, 350);
+  }
+  btn.addEventListener('click', () => {
+    if (bTimer) {
+      clearInterval(bTimer); bTimer = null;
+      orb.classList.remove('inhale'); setLabel('Ready');
+      btn.innerHTML = '<i class="ph ph-play"></i><span>Start breathing</span>';
+      return;
+    }
+    let inhale = true;
+    orb.classList.add('inhale'); setLabel('Breathe in');
+    btn.innerHTML = '<i class="ph ph-stop"></i><span>Stop</span>';
+    bTimer = setInterval(() => {
+      inhale = !inhale;
+      orb.classList.toggle('inhale', inhale);
+      setLabel(inhale ? 'Breathe in' : 'Breathe out');
+    }, 4000);
+  });
+</script>
+</body>
+</html>
