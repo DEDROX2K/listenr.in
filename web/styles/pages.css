@@ -1,0 +1,114 @@
+/* Plain pages: legal, contact, booking confirmed and error screens.
+   Sits on top of listenr-app.css. Unlike the app screens, these widen on a laptop. */
+
+.band {
+  position: relative;
+  padding: calc(84px + var(--safe-t)) 20px 64px;
+  color: #fff;
+  isolation: isolate;
+  background:
+    linear-gradient(180deg, rgba(251, 246, 240, 0) 45%, var(--cream) 100%),
+    url("/images/bg13.jpg") center top / cover no-repeat,
+    #a9c4e6;
+}
+.band h1 { font-family: "Lora", Georgia, serif; font-size: 30px; line-height: 1.15; font-weight: 600; text-wrap: balance; }
+.band p { margin-top: 4px; font-size: 14px; color: rgba(255, 255, 255, .92); }
+
+.body { padding: 0 20px calc(var(--tabbar-h) + 48px + var(--safe-b)); }
+
+.card { background: #fff; border: 1px solid var(--line); border-radius: 24px; padding: 6px 18px; }
+
+.label { margin: 28px 0 8px; font-size: 12px; letter-spacing: .06em; text-transform: uppercase; color: var(--ink-soft); }
+
+/* Rows: icon, two lines of text, caret */
+.rows { list-style: none; }
+.rows li + li { border-top: 1px solid var(--line); }
+.rows a { display: flex; align-items: center; gap: 14px; padding: 14px 0; }
+.rows i:first-child { font-size: 22px; color: var(--sea-deep); }
+.rows b { display: block; font-weight: 700; }
+.rows small { display: block; font-size: 13px; color: var(--ink-soft); }
+.rows .ph-caret-right { margin-left: auto; color: var(--ink-faint); }
+
+.btn {
+  display: flex; align-items: center; justify-content: center; gap: 8px;
+  width: 100%; height: 52px;
+  border-radius: 999px;
+  font-weight: 700;
+  background: var(--sea); color: #fff;
+  transition: transform .9s var(--ease);
+}
+.btn:active { transform: scale(.97); transition-duration: .2s; }
+.btn.quiet { background: #fff; color: var(--ink); border: 1px solid var(--line); }
+.btn i { font-size: 19px; }
+
+.crisis { margin-top: 24px; padding: 16px 18px; border-radius: 24px; background: var(--pink-soft); font-size: 14px; }
+.crisis b { display: block; margin-bottom: 4px; }
+.crisis a { color: var(--pink-deep); font-weight: 700; text-decoration: underline; }
+
+/* Anything the business still has to supply or decide */
+.todo { background: #fff0c2; color: var(--ink); border-radius: 4px; padding: 0 4px; }
+
+@media (min-width: 900px) {
+  .app.wide { max-width: 960px; }
+  .wide .band { padding: 104px 56px 88px; }
+  .wide .band h1 { font-size: 40px; }
+  .wide .body { padding-left: 56px; padding-right: 56px; }
+  .wide .split { display: grid; grid-template-columns: 240px minmax(0, 1fr); gap: 48px; align-items: start; }
+}
+
+/* ---------- Pieces used by the call, account and listener screens ---------- */
+[hidden] { display: none !important; }
+.lift { position: relative; margin-top: -28px; }
+.pad { padding: 18px; }
+.pad p + p { margin-top: 4px; }
+.pad p:has(b):not(:first-child) { margin-top: 14px; }
+.center { text-align: center; padding: 22px 18px; }
+.center .name { display: block; margin-top: 10px; font-family: "Lora", Georgia, serif; font-size: 22px; }
+.center small { color: var(--ink-soft); }
+.avatar.big { width: 72px; height: 72px; font-size: 22px; margin: 0 auto; }
+.count { margin-top: 14px; font-family: "Lora", Georgia, serif; font-size: 26px; color: var(--sea-deep); }
+.orb { width: 140px; height: 140px; margin: 8px auto 24px; border-radius: 50%; display: grid; place-items: center; background: radial-gradient(circle, var(--sea-mist), var(--pink-soft)); color: var(--sea-deep); transform: scale(.82); transition: transform 4s var(--ease-soft); }
+.orb.in { transform: scale(1.05); }
+.ticks { list-style: none; margin-top: 18px; }
+.ticks li { display: flex; align-items: center; gap: 12px; padding: 8px 4px; font-size: 14px; }
+.ticks i { font-size: 20px; color: var(--pink-deep); }
+.actions { display: grid; gap: 10px; margin-top: 20px; }
+.note { margin-top: 16px; text-align: center; font-size: 13px; color: var(--ink-soft); }
+.note a { text-decoration: underline; }
+.empty { text-align: center; padding: 40px 12px; color: var(--ink-soft); }
+.empty > i { font-size: 40px; color: var(--pink); }
+.empty p { margin: 8px 0 16px; }
+.q { padding-top: 12px; font-weight: 700; }
+.q small { display: flex; align-items: center; gap: 5px; font-weight: 400; color: var(--ink-soft); }
+.feel { display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; padding: 12px 0; }
+.feel button { display: flex; flex-direction: column; align-items: center; gap: 4px; padding: 8px 0; border-radius: 16px; font-size: 12px; color: var(--ink-soft); }
+.feel i { font-size: 28px; }
+.feel button[aria-pressed="true"] { background: var(--pink-soft); color: var(--pink-deep); }
+.chips { display: flex; flex-wrap: wrap; gap: 8px; }
+.chips input { position: absolute; opacity: 0; }
+.chips span { display: inline-flex; height: 38px; align-items: center; padding: 0 14px; border-radius: 999px; font-size: 14px; background: #fff; border: 1px solid var(--line); cursor: pointer; }
+.chips input:checked + span { background: var(--sea); border-color: var(--sea); color: #fff; }
+.chips input:focus-visible + span { outline: 2px solid var(--pink-deep); outline-offset: 3px; }
+.field { display: block; margin-top: 14px; font-size: 13px; color: var(--ink-soft); }
+.pad .field:first-child { margin-top: 0; }
+.field input, .field textarea { display: block; width: 100%; margin-top: 6px; padding: 13px 16px; border-radius: 18px; border: 1px solid var(--line); background: #fff; font: inherit; font-size: 16px; color: var(--ink); }
+.field textarea { min-height: 100px; resize: vertical; }
+.field input:disabled { color: var(--ink-soft); background: var(--cream); }
+.field input:focus, .field textarea:focus { border-color: var(--pink-deep); }
+form > .btn { margin-top: 18px; }
+.check { display: flex; gap: 10px; align-items: center; margin-top: 18px; font-size: 14px; }
+.check input { width: 20px; height: 20px; accent-color: var(--sea); }
+.btn.danger { background: #b54a5e; }
+.slides { list-style: none; }
+.slides li { padding: 40px 24px; }
+.slides h2 { margin: 12px 0 8px; font-family: "Lora", Georgia, serif; font-size: 22px; }
+.hero-ico { font-size: 56px; color: var(--sea); }
+.pips { display: flex; justify-content: center; gap: 6px; margin-top: 16px; }
+.pips i { width: 8px; height: 8px; border-radius: 50%; background: var(--line); }
+.pips i.on { background: var(--sea); }
+.faq details + details { border-top: 1px solid var(--line); }
+.faq summary { display: flex; justify-content: space-between; align-items: center; gap: 12px; padding: 16px 0; list-style: none; cursor: pointer; font-weight: 700; }
+.faq summary::-webkit-details-marker { display: none; }
+.faq summary i { transition: transform .6s var(--ease); }
+.faq details[open] summary i { transform: rotate(180deg); }
+.faq p { padding-bottom: 16px; font-size: 14px; color: var(--ink-soft); }

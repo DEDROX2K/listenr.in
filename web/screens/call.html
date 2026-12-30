@@ -1,0 +1,33 @@
+<div class="app">
+  <div class="appbar" id="appbar"><a class="round" id="back" href="/" aria-label="Back"><i class="ph ph-caret-left"></i></a></div>
+  <header class="band" data-sky="12">
+    <h1 class="intro" id="title">Before your call</h1>
+    <p class="intro" style="--d:1" id="sub"></p>
+  </header>
+  <main class="body">
+
+    <div id="state"></div>
+    <div id="ready" hidden>
+      <section class="card center lift">
+        <span class="avatar big" id="av"></span>
+        <b class="name" id="who"></b>
+        <small id="when"></small>
+        <p class="count" id="count" role="timer"></p>
+      </section>
+      <p class="label">Settle in</p>
+      <section class="card center">
+        <div class="orb" id="orb"><span id="orbText">Ready</span></div>
+        <button class="btn quiet" id="breathe">Breathe with me</button>
+      </section>
+      <ul class="ticks">
+        <li><i class="ph ph-headphones"></i>Headphones help</li>
+        <li><i class="ph ph-door"></i>Find somewhere you won’t be overheard</li>
+        <li><i class="ph ph-chat-circle"></i>You don’t need to prepare anything</li>
+      </ul>
+      <div class="actions">
+        <button class="btn" id="join"><i class="ph ph-phone"></i><span>Join</span></button>
+        <a class="btn quiet" id="after">I’ve finished the call</a>
+      </div>
+    </div>
+  </main>
+</div>

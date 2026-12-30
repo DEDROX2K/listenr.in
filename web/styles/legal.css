@@ -1,0 +1,14 @@
+  .tabs { display: flex; gap: 8px; overflow-x: auto; scrollbar-width: none; margin: -24px -20px 0; padding: 0 20px 4px; position: relative; }
+  .tabs a { flex: none; display: inline-flex; align-items: center; gap: 7px; height: 40px; padding: 0 16px; border-radius: 999px; font-size: 14px; background: #fff; border: 1px solid var(--line); transition: background .8s var(--ease), color .8s var(--ease); }
+  .tabs a[aria-current="page"] { background: var(--sea); border-color: var(--sea); color: #fff; }
+  article { margin-top: 24px; max-width: 62ch; }
+  article .short { padding: 16px 18px; border-radius: 24px; background: var(--sea-mist); }
+  article .short b { display: block; color: var(--sea-deep); margin-bottom: 4px; }
+  article h2 { margin-top: 28px; font-family: "Lora", Georgia, serif; font-size: 19px; font-weight: 600; }
+  article p, article ul { margin-top: 8px; font-size: 15px; line-height: 1.65; }
+  article ul { padding-left: 20px; }
+  .draft { display: flex; gap: 8px; align-items: flex-start; margin-top: 28px; font-size: 13px; color: var(--ink-soft); }
+  @media (min-width: 900px) {
+    .tabs { flex-direction: column; align-items: stretch; margin: 0; padding: 0; position: sticky; top: 90px; overflow: visible; }
+    article { margin-top: 0; }
+  }

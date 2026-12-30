@@ -1,8 +1,10 @@
 // Behaviour for the home screen, ported from docs/LISTENR.html
-import { LISTENERS, initials, mySessions, canJoin, joinCall, timeRange } from '../lib/data';
+import { LISTENERS, initials, mySessions, timeRange } from '../lib/data';
 import { currentMember } from '../lib/wix';
 
 export default async function init() {
+  // First visit on this phone: the short introduction
+  if (!localStorage.getItem('listenr-welcomed')) return location.replace('/welcome');
   const { lenis, toast, reduceMotion } = window.Listenr;
   const DAYS = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'];
   const MONTHS = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
@@ -22,7 +24,7 @@ export default async function init() {
   const appbar = document.getElementById('appbar');
   new IntersectionObserver(([e]) => appbar.classList.toggle('scrolled', !e.isIntersecting), { rootMargin: '-80px 0px 0px 0px' })
     .observe(document.querySelector('.hero'));
-  document.getElementById('bell').addEventListener('click', () => toast('No new notifications', 'bell'));
+  document.getElementById('bell').addEventListener('click', () => location.assign('/notifications'));
 
   // Hero copy lifts and fades as you scroll away
   const heroCopy = document.getElementById('heroCopy');
@@ -50,11 +52,9 @@ export default async function init() {
       const m = Math.max(0, Math.round((call.at - Date.now()) / 60000));
       const d = Math.floor(m / 1440), h = Math.floor((m % 1440) / 60), mm = m % 60;
       document.getElementById('nCount').textContent = m ? 'in ' + (d ? `${d}d ${h}h` : h ? `${h}h ${mm}m` : `${mm} min`) : 'now';
-      if (join) join.setAttribute('aria-disabled', !canJoin(call));
     };
     if (join) {
-      join.setAttribute('href', '#');
-      join.addEventListener('click', e => { e.preventDefault(); joinCall(call, toast); });
+      join.setAttribute('href', `/call?id=${encodeURIComponent(call.id)}`);
     }
     paint(); setInterval(paint, 15000);
   }

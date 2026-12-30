@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#a9c4e6">
+<title>Listenr · You're booked</title>
+<link rel="icon" type="image/png" sizes="32x32" href="images/listenr/favicon-32.png">
+<link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible+Next:wght@400;500;700&family=Lora:wght@500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://unpkg.com/@phosphor-icons/web@2.1.1/src/regular/style.css">
+<link rel="stylesheet" href="https://unpkg.com/@phosphor-icons/web@2.1.1/src/fill/style.css">
+<link rel="stylesheet" href="listenr-app.css">
+<link rel="stylesheet" href="listenr-pages.css">
+<style>
+  .band { text-align: center; padding-bottom: 96px; }
+  .tick { width: 76px; height: 76px; margin: 0 auto 16px; border-radius: 50%; display: grid; place-items: center; font-size: 38px; color: var(--sea-deep); background: rgba(255, 255, 255, .85); animation: pop 1.2s var(--ease) .3s both; }
+  @keyframes pop { from { opacity: 0; transform: scale(.5); } }
+  .ticket { position: relative; margin-top: -56px; padding: 18px; }
+  .who { display: flex; align-items: center; gap: 14px; padding-bottom: 14px; border-bottom: 1px dashed var(--line); }
+  .who b { display: block; font-family: "Lora", Georgia, serif; font-size: 20px; }
+  .who small, .facts small { font-size: 13px; color: var(--ink-soft); }
+  .facts { list-style: none; }
+  .facts li { display: flex; align-items: center; gap: 12px; padding-top: 14px; }
+  .facts i { font-size: 20px; color: var(--pink-deep); }
+  .facts small { margin-left: auto; }
+  .steps { list-style: none; counter-reset: s; }
+  .steps li { counter-increment: s; display: flex; gap: 14px; padding: 10px 0; }
+  .steps li::before { content: counter(s); flex: none; width: 28px; height: 28px; border-radius: 50%; display: grid; place-items: center; font-family: "Lora", Georgia, serif; font-size: 14px; color: var(--sea-deep); background: var(--sea-mist); }
+  .steps small { display: block; font-size: 13px; color: var(--ink-soft); }
+  .actions { display: grid; gap: 10px; margin-top: 24px; }
+  .note { margin-top: 16px; text-align: center; font-size: 13px; color: var(--ink-soft); }
+  .note a { text-decoration: underline; }
+  @media (min-width: 900px) {
+    .app.wide { max-width: 560px; }
+    .wide .band { padding: 88px 40px 104px; }
+    .wide .body { padding-left: 40px; padding-right: 40px; }
+  }
+</style>
+</head>
+<body data-tab="bookings">
+<div class="app wide">
+  <header class="band" data-sky="16">
+    <div class="tick"><i class="ph-fill ph-check-circle"></i></div>
+    <h1 class="intro" style="--d:2">You're booked</h1>
+    <p class="intro" style="--d:3">Well done for making the time.</p>
+  </header>
+
+  <main class="body">
+    <section class="card ticket intro" style="--d:4" aria-label="Your session">
+      <div class="who">
+        <span class="avatar">AN</span>
+        <span><b>Annanya Nair</b><small>Your listener</small></span>
+      </div>
+      <ul class="facts">
+        <li><i class="ph ph-calendar-blank"></i><span id="date"></span><small id="away"></small></li>
+        <li><i class="ph ph-clock"></i><span>8:00 – 8:45 am</span><small>45 min</small></li>
+        <li><i class="ph ph-phone"></i><span>Online call</span><small>Link in your email</small></li>
+      </ul>
+    </section>
+
+    <p class="label">What happens next</p>
+    <ol class="steps">
+      <li><span><b>Check your email</b><small>Your confirmation and call link are on their way.</small></span></li>
+      <li><span><b>Find a quiet spot</b><small>Headphones help. You can stay anonymous about the details.</small></span></li>
+      <li><span><b>Join from My Sessions</b><small>The Join button opens 10 minutes early.</small></span></li>
+    </ol>
+
+    <div class="actions">
+      <button class="btn" id="cal"><i class="ph ph-calendar-plus"></i>Add to calendar</button>
+      <a class="btn quiet" href="LISTENR-bookings.html">See my sessions</a>
+    </div>
+    <p class="note">Plans changed? <a href="LISTENR-legal.html?doc=refunds">How cancelling works</a></p>
+  </main>
+</div>
+
+<script src="https://unpkg.com/lenis@1.1.13/dist/lenis.min.js"></script>
+<script src="listenr-app.js"></script>
+<script>
+  // Sample session two days from now
+  const start = new Date(); start.setDate(start.getDate() + 2); start.setHours(8, 0, 0, 0);
+  const end = new Date(start.getTime() + 45 * 60000);
+  document.getElementById('date').textContent = start.toLocaleDateString('en-IN', { weekday: 'long', day: 'numeric', month: 'short' });
+  document.getElementById('away').textContent = 'In 2 days';
+
+  const utc = d => d.toISOString().replace(/[-:]|\.\d{3}/g, '');
+  document.getElementById('cal').addEventListener('click', () => {
+    const ics = ['BEGIN:VCALENDAR', 'VERSION:2.0', 'PRODID:-//Listenr//EN', 'BEGIN:VEVENT', `UID:${utc(start)}@listenr.in`, `DTSTAMP:${utc(new Date())}`,
+      `DTSTART:${utc(start)}`, `DTEND:${utc(end)}`, 'SUMMARY:Listenr session', 'END:VEVENT', 'END:VCALENDAR'].join('\r\n');
+    const a = document.createElement('a');
+    a.href = URL.createObjectURL(new Blob([ics], { type: 'text/calendar' }));
+    a.download = 'listenr-session.ics';
+    a.click();
+    URL.revokeObjectURL(a.href);
+  });
+</script>
+</body>
+</html>

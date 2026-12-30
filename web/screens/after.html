@@ -1,0 +1,32 @@
+<div class="app">
+  <div class="appbar" id="appbar"><a class="round" id="back" href="/" aria-label="Back"><i class="ph ph-caret-left"></i></a></div>
+  <header class="band" data-sky="12">
+    <h1 class="intro" id="title">Thank you for sharing</h1>
+    <p class="intro" style="--d:1" id="sub">It took courage to talk. Be gentle with yourself.</p>
+  </header>
+  <main class="body">
+
+    <div id="state"></div>
+    <div id="ready" hidden>
+      <section class="card lift">
+        <p class="q">How do you feel now? <small><i class="ph ph-lock-simple"></i>Stays on this phone</small></p>
+        <div class="feel" id="feel" role="group" aria-label="How do you feel now?"></div>
+      </section>
+      <p class="label">A few words for <span id="who"></span> (optional)</p>
+      <form id="review">
+        <div class="chips">
+          <label><input type="checkbox" name="tag" value="Felt heard"><span>Felt heard</span></label>
+          <label><input type="checkbox" name="tag" value="Patient"><span>Patient</span></label>
+          <label><input type="checkbox" name="tag" value="Kind"><span>Kind</span></label>
+          <label><input type="checkbox" name="tag" value="Calming voice"><span>Calming voice</span></label>
+        </div>
+        <label class="field">Anything else<textarea name="note"></textarea></label>
+        <button class="btn" type="submit">Send review</button>
+      </form>
+      <div class="actions">
+        <a class="btn quiet" href="/book">Book again</a>
+        <a class="btn quiet" href="/">Back to home</a>
+      </div>
+    </div>
+  </main>
+</div>

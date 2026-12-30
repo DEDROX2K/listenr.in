@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#a9c4e6">
+<title>Listenr · Something's not right</title>
+<link rel="icon" type="image/png" sizes="32x32" href="images/listenr/favicon-32.png">
+<link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible+Next:wght@400;500;700&family=Lora:wght@500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://unpkg.com/@phosphor-icons/web@2.1.1/src/regular/style.css">
+<link rel="stylesheet" href="https://unpkg.com/@phosphor-icons/web@2.1.1/src/fill/style.css">
+<link rel="stylesheet" href="listenr-app.css">
+<link rel="stylesheet" href="listenr-pages.css">
+<style>
+  /* One calm, full-height layout for all three states */
+  body { padding-top: 0; }
+  .app.oops {
+    max-width: none; border-radius: 0;
+    display: flex; flex-direction: column; align-items: center; justify-content: center;
+    padding: 48px 28px; text-align: center; isolation: isolate;
+    background:
+      linear-gradient(180deg, rgba(251, 246, 240, 0) 20%, var(--cream) 62%),
+      url("images/bg13.jpg") center top / cover no-repeat,
+      var(--cream);
+  }
+  .oops > div { width: 100%; max-width: 360px; }
+  .orb { width: 96px; height: 96px; margin: 0 auto 24px; border-radius: 50%; display: grid; place-items: center; font-size: 44px; color: var(--sea-deep); background: rgba(255, 255, 255, .8); animation: breathe 8s var(--ease-soft) infinite; }
+  @keyframes breathe { 50% { transform: scale(1.1); } }
+  .oops h1 { font-family: "Lora", Georgia, serif; font-size: 28px; line-height: 1.2; font-weight: 600; text-wrap: balance; }
+  .oops p { margin-top: 10px; color: var(--ink-soft); }
+  .oops .btn { margin-top: 24px; }
+  .oops .btn + .btn { margin-top: 10px; }
+</style>
+</head>
+<body>
+<main class="app oops" data-sky="14">
+  <div>
+    <div class="orb"><i class="ph" id="icon"></i></div>
+    <h1 id="title"></h1>
+    <p id="text"></p>
+    <a class="btn" id="primary"></a>
+    <a class="btn quiet" id="secondary"></a>
+  </div>
+</main>
+<script>
+  // ?state=missing | offline | error
+  const STATES = {
+    missing: ['ph-compass', 'This page wandered off', 'The link may be old, or typed a little differently.', ['Back to home', 'LISTENR.html'], ['Talk to a listener', 'LISTENR-book.html']],
+    offline: ['ph-wifi-slash', 'You’re offline', 'Check your connection. We’ll be right here.', ['Try again', ''], ['Back to home', 'LISTENR.html']],
+    error: ['ph-cloud', 'Something went wrong', 'That’s on us, not you. Take a breath and try once more.', ['Try again', ''], ['Contact us', 'LISTENR-contact.html']],
+  };
+  const [icon, title, text, a, b] = STATES[new URLSearchParams(location.search).get('state')] || STATES.missing;
+  const $ = id => document.getElementById(id);
+  $('icon').classList.add(icon);
+  $('title').textContent = title;
+  $('text').textContent = text;
+  [[$('primary'), a], [$('secondary'), b]].forEach(([el, [label, href]]) => { el.textContent = label; el.href = href; });
+</script>
+<script src="listenr-app.js"></script>
+</body>
+</html>

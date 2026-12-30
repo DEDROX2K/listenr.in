@@ -1,0 +1,21 @@
+<div class="app">
+  <div class="appbar" id="appbar"><a class="round" id="back" href="/" aria-label="Back"><i class="ph ph-caret-left"></i></a></div>
+  <header class="band" data-sky="12">
+    <h1 class="intro" id="title">Edit profile</h1>
+    <p class="intro" style="--d:1" id="sub">How we address you.</p>
+  </header>
+  <main class="body">
+
+    <div id="state"></div>
+    <form id="ready" hidden>
+      <section class="card lift pad">
+        <label class="field">First name<input name="firstName" autocomplete="given-name" required></label>
+        <label class="field">Last name<input name="lastName" autocomplete="family-name"></label>
+        <label class="field">Nickname<input name="nickname" autocomplete="nickname"></label>
+        <label class="field">Email<input name="email" type="email" disabled></label>
+      </section>
+      <div class="actions"><button class="btn" type="submit">Save</button></div>
+      <p class="note">To change your email, <a href="/contact">contact us</a>.</p>
+    </form>
+  </main>
+</div>

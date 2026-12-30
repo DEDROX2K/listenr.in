@@ -1,0 +1,27 @@
+  .band { text-align: center; padding-bottom: 96px; }
+  .tick { width: 76px; height: 76px; margin: 0 auto 16px; border-radius: 50%; display: grid; place-items: center; font-size: 38px; color: var(--sea-deep); background: rgba(255, 255, 255, .85); animation: pop 1.2s var(--ease) .3s both; }
+  @keyframes pop { from { opacity: 0; transform: scale(.5); } }
+  .ticket { position: relative; margin-top: -56px; padding: 18px; }
+  .who { display: flex; align-items: center; gap: 14px; padding-bottom: 14px; border-bottom: 1px dashed var(--line); }
+  .who b { display: block; font-family: "Lora", Georgia, serif; font-size: 20px; }
+  .who small, .facts small { font-size: 13px; color: var(--ink-soft); }
+  .facts { list-style: none; }
+  .facts li { display: flex; align-items: center; gap: 12px; padding-top: 14px; }
+  .facts i { font-size: 20px; color: var(--pink-deep); }
+  .facts small { margin-left: auto; }
+  .steps { list-style: none; counter-reset: s; }
+  .steps li { counter-increment: s; display: flex; gap: 14px; padding: 10px 0; }
+  .steps li::before { content: counter(s); flex: none; width: 28px; height: 28px; border-radius: 50%; display: grid; place-items: center; font-family: "Lora", Georgia, serif; font-size: 14px; color: var(--sea-deep); background: var(--sea-mist); }
+  .steps small { display: block; font-size: 13px; color: var(--ink-soft); }
+  .actions { display: grid; gap: 10px; margin-top: 24px; }
+  .note { margin-top: 16px; text-align: center; font-size: 13px; color: var(--ink-soft); }
+  .note a { text-decoration: underline; }
+  @media (min-width: 900px) {
+    .app.wide { max-width: 560px; }
+    .wide .band { padding: 88px 40px 104px; }
+    .wide .body { padding-left: 40px; padding-right: 40px; }
+  }
+
+  /* Shown once the booking is found */
+  .ticket[hidden], .btn[hidden] { display: none; }
+  .ticket[hidden] + .label { margin-top: 0; }

@@ -39,7 +39,7 @@ export async function mySessions() {
       const at = new Date(booking.startDate);
       const end = new Date(booking.endDate);
       return {
-        id: booking._id, revision: booking.revision, at, end,
+        id: booking._id, revision: booking.revision, at, end, created: new Date(booking._createdDate),
         who: esc(booking.bookedEntity?.slot?.resource?.name || booking.bookedEntity?.title || 'Listener'),
         status: ['CANCELED', 'DECLINED'].includes(booking.status) ? 'cancelled' : end.getTime() < Date.now() ? 'done' : 'upcoming',
         joinUrl: (conferencingDetails || booking.conferencingDetails)?.guestUrl,

@@ -1,0 +1,17 @@
+  .ways { margin-top: -28px; position: relative; }
+  form .chips { display: flex; flex-wrap: wrap; gap: 8px; }
+  form .chips label { cursor: pointer; }
+  form .chips input { position: absolute; opacity: 0; }
+  form .chips span { display: inline-flex; height: 38px; align-items: center; padding: 0 14px; border-radius: 999px; font-size: 14px; background: #fff; border: 1px solid var(--line); transition: background .8s var(--ease), color .8s var(--ease); }
+  form .chips input:checked + span { background: var(--sea); border-color: var(--sea); color: #fff; }
+  form .chips input:focus-visible + span { outline: 2px solid var(--pink-deep); outline-offset: 3px; }
+  .field { display: block; margin-top: 14px; font-size: 13px; color: var(--ink-soft); }
+  .field input, .field textarea { display: block; width: 100%; margin-top: 6px; padding: 13px 16px; border-radius: 18px; border: 1px solid var(--line); background: #fff; font: inherit; font-size: 16px; color: var(--ink); transition: border-color .8s var(--ease); }
+  .field textarea { min-height: 120px; resize: vertical; }
+  .field input:focus, .field textarea:focus { border-color: var(--pink-deep); }
+  form .btn { margin-top: 18px; }
+  @media (min-width: 900px) {
+    .wide .split { grid-template-columns: 340px minmax(0, 1fr); }
+    .ways { margin-top: 0; }
+    .split > div:last-child > .label:first-child { margin-top: 0; }
+  }

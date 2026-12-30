@@ -11,13 +11,28 @@ const SCREENS = {
   sessions: () => import('../client/sessions'),
   me: () => import('../client/me'),
   signin: () => import('../client/signin'),
+  legal: () => import('../client/legal'),
+  contact: () => import('../client/contact'),
+  booked: () => import('../client/booked'),
+  call: () => import('../client/call'),
+  after: () => import('../client/after'),
+  notifications: () => import('../client/notifications'),
+  welcome: () => import('../client/welcome'),
+  profile: () => import('../client/profile'),
+  receipts: () => import('../client/receipts'),
+  help: () => import('../client/help'),
+  delete: () => import('../client/delete'),
+  join: () => import('../client/join'),
+  screens: () => import('../client/screens'),
 };
 
 // Screens that need listeners and free times from Wix before they can draw
-const NEEDS_DATA = new Set(['home', 'listeners', 'book', 'sessions', 'me']);
+const NEEDS_DATA = new Set(['home', 'listeners', 'book', 'sessions', 'me', 'booked']);
 
 export default function ScreenScript({ name, tab, shared }) {
   useEffect(() => {
+    // Lets the site show its offline page
+    navigator.serviceWorker?.register('/sw.js').catch(console.error);
     if (window.__screen === name) return; // run once per page load
     window.__screen = name;
     if (tab) document.body.dataset.tab = tab;

@@ -49,6 +49,16 @@ A brand new look for Listenr. Wix keeps doing the work behind the scenes: bookin
 - Wix refused a paid session and a free session.
 - Reason: the practice copy needs a paid Wix plan to take online bookings.
 
+### Step 7: Added the screens needed before launch
+- Terms and privacy, contact, booking confirmed, page not found, error and offline.
+- Built and checked on this computer. Not yet put online.
+
+### Step 8: Built the rest of the planned screens
+- Before and after the call, notifications, first visit, edit profile, receipts, help, delete account, join as a listener.
+- A page called "screens" lists every screen for design review.
+- Removed settings from "Me" that the website cannot do: reminders, check-ins, quiet hours, staying anonymous and app lock.
+- Not working yet: reviews, delete account and listener applications.
+
 ## 5. What works and what is not tested
 
 | Works | Not tested yet |
@@ -67,6 +77,9 @@ A brand new look for Listenr. Wix keeps doing the work behind the scenes: bookin
 4. Compare the practice copy with the live setup.
 
 ## 7. Still to decide
+- **Business details:** name, address, support email, WhatsApp number, refund rule and minimum age.
+- **Contact form:** where messages should go. It does not send yet.
+- **Legal wording:** a lawyer to check it.
 - **Paid Wix plan:** buy it for the practice copy or not.
 - **Money:** Wix is set to British pounds. It needs to be rupees.
 - **Price:** the practice session is free for now. It was 499. Confirm the real price and length.

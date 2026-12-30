@@ -1,0 +1,36 @@
+<div class="app wide">
+  <div class="appbar" id="appbar"><a class="round" id="back" href="/" aria-label="Back"><i class="ph ph-caret-left"></i></a></div>
+
+  <header class="band" data-sky="12">
+    <h1 class="intro">Contact us</h1>
+    <p class="intro" style="--d:1">A real person reads every message.</p>
+  </header>
+
+  <main class="body split">
+    <div>
+      <div class="card ways intro" style="--d:2">
+        <ul class="rows">
+          <li><a href="#"><i class="ph ph-envelope-simple"></i><span><b>Email</b><small><span class="todo">support email</span></small></span><i class="ph ph-caret-right"></i></a></li>
+          <li><a href="#"><i class="ph ph-whatsapp-logo"></i><span><b>WhatsApp</b><small><span class="todo">number and hours</span></small></span><i class="ph ph-caret-right"></i></a></li>
+          <li><a href="/legal?doc=refunds"><i class="ph ph-receipt"></i><span><b>Refunds</b><small>How cancelling works</small></span><i class="ph ph-caret-right"></i></a></li>
+        </ul>
+      </div>
+      <div class="crisis"><b>Need help right now?</b>We can't answer urgent messages. Call <a href="tel:112">112</a>, or Tele-MANAS on <a href="tel:14416">14416</a>, any time.</div>
+    </div>
+
+    <div>
+      <p class="label">Write to us</p>
+      <form id="form">
+        <div class="chips" role="radiogroup" aria-label="What is it about?">
+          <label><input type="radio" name="topic" value="Booking" checked><span>A booking</span></label>
+          <label><input type="radio" name="topic" value="Payment"><span>Payment</span></label>
+          <label><input type="radio" name="topic" value="Listener"><span>A listener</span></label>
+          <label><input type="radio" name="topic" value="Other"><span>Something else</span></label>
+        </div>
+        <label class="field">Your email<input type="email" name="email" autocomplete="email" required placeholder="you@example.com"></label>
+        <label class="field">Message<textarea name="message" required placeholder="Tell us what happened"></textarea></label>
+        <button class="btn" type="submit"><i class="ph ph-paper-plane-tilt"></i>Send</button>
+      </form>
+    </div>
+  </main>
+</div>

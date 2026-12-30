@@ -191,7 +191,7 @@ export default function init() {
   const appbar = document.getElementById('appbar');
   new IntersectionObserver(([e]) => appbar.classList.toggle('scrolled', !e.isIntersecting), { rootMargin: '-120px 0px 0px 0px' })
     .observe(document.getElementById('band'));
-  document.getElementById('bell').addEventListener('click', () => toast('No new notifications', 'bell'));
+  document.getElementById('bell').addEventListener('click', () => location.assign('/notifications'));
   document.getElementById('summary').textContent = `${L.length} listeners`;
   document.querySelectorAll('[data-t]').forEach(c => { c.hidden = !L.some(l => l.topics.includes(c.dataset.t)); });
   paintFavs();

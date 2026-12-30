@@ -1,0 +1,123 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#a9c4e6">
+<title>Listenr · Terms and privacy</title>
+<link rel="icon" type="image/png" sizes="32x32" href="images/listenr/favicon-32.png">
+<link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible+Next:wght@400;500;700&family=Lora:wght@500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://unpkg.com/@phosphor-icons/web@2.1.1/src/regular/style.css">
+<link rel="stylesheet" href="https://unpkg.com/@phosphor-icons/web@2.1.1/src/fill/style.css">
+<link rel="stylesheet" href="listenr-app.css">
+<link rel="stylesheet" href="listenr-pages.css">
+<style>
+  .tabs { display: flex; gap: 8px; overflow-x: auto; scrollbar-width: none; margin: -24px -20px 0; padding: 0 20px 4px; position: relative; }
+  .tabs a { flex: none; display: inline-flex; align-items: center; gap: 7px; height: 40px; padding: 0 16px; border-radius: 999px; font-size: 14px; background: #fff; border: 1px solid var(--line); transition: background .8s var(--ease), color .8s var(--ease); }
+  .tabs a[aria-current="page"] { background: var(--sea); border-color: var(--sea); color: #fff; }
+  article { margin-top: 24px; max-width: 62ch; }
+  article .short { padding: 16px 18px; border-radius: 24px; background: var(--sea-mist); }
+  article .short b { display: block; color: var(--sea-deep); margin-bottom: 4px; }
+  article h2 { margin-top: 28px; font-family: "Lora", Georgia, serif; font-size: 19px; font-weight: 600; }
+  article p, article ul { margin-top: 8px; font-size: 15px; line-height: 1.65; }
+  article ul { padding-left: 20px; }
+  .draft { display: flex; gap: 8px; align-items: flex-start; margin-top: 28px; font-size: 13px; color: var(--ink-soft); }
+  @media (min-width: 900px) {
+    .tabs { flex-direction: column; align-items: stretch; margin: 0; padding: 0; position: sticky; top: 90px; overflow: visible; }
+    article { margin-top: 0; }
+  }
+</style>
+</head>
+<body data-tab="profile">
+<div class="app wide">
+  <div class="appbar" id="appbar"><a class="round" href="LISTENR-profile.html" aria-label="Back"><i class="ph ph-caret-left"></i></a></div>
+
+  <header class="band" data-sky="12">
+    <h1 class="intro" id="title"></h1>
+    <p class="intro" style="--d:1">Last updated <span class="todo">date to add</span></p>
+  </header>
+
+  <main class="body split">
+    <nav class="tabs" aria-label="Documents">
+      <a href="?doc=terms" data-doc="terms"><i class="ph ph-file-text"></i>Terms</a>
+      <a href="?doc=privacy" data-doc="privacy"><i class="ph ph-lock-simple"></i>Privacy</a>
+      <a href="?doc=refunds" data-doc="refunds"><i class="ph ph-receipt"></i>Refunds</a>
+      <a href="?doc=disclaimer" data-doc="disclaimer"><i class="ph ph-info"></i>Disclaimer</a>
+    </nav>
+
+    <div>
+      <article data-title="Terms of service" id="terms" hidden>
+        <div class="short"><b>In short</b>Listenr gives you a private session with someone trained to listen. It is not therapy. Be kind, book honestly and we will do the same.</div>
+        <h2>Who we are</h2>
+        <p>Listenr is run by <span class="todo">registered business name and address</span>.</p>
+        <h2>Who can use Listenr</h2>
+        <p>You must be at least <span class="todo">18, to confirm</span> years old to book a session.</p>
+        <h2>What a session is</h2>
+        <p>A scheduled call where a listener gives you space to talk. Listeners do not diagnose, treat or give professional advice.</p>
+        <h2>Booking and payment</h2>
+        <p>You pick a free time and pay when you book. The price is shown before you pay.</p>
+        <h2>How to behave</h2>
+        <ul>
+          <li>No abuse, threats or sexual content towards a listener.</li>
+          <li>Do not record a call.</li>
+          <li>A listener may end a call that breaks these rules.</li>
+        </ul>
+        <h2>Ending your account</h2>
+        <p>You can ask us to delete your account at any time.</p>
+      </article>
+
+      <article data-title="Privacy policy" id="privacy" hidden>
+        <div class="short"><b>In short</b>We keep only what we need to run your booking. We do not sell it.</div>
+        <h2>What we collect</h2>
+        <ul>
+          <li>Your name, email and phone number, as you enter them when booking.</li>
+          <li>Which sessions you booked, and when.</li>
+          <li>Payment confirmation. Card and UPI details stay with the payment company.</li>
+        </ul>
+        <h2>Who helps us run Listenr</h2>
+        <p>Wix handles bookings, accounts, payments and emails. <span class="todo">Google Meet or Zoom</span> carries the call.</p>
+        <h2>Your calls</h2>
+        <p>We do not record calls. <span class="todo">confirm with call provider settings</span></p>
+        <h2>When we may share</h2>
+        <p>Only if the law requires it, or if someone's life may be at risk. <span class="todo">lawyer to confirm wording</span></p>
+        <h2>Your choices</h2>
+        <p>Ask to see, correct or delete your information by writing to <span class="todo">privacy email</span>.</p>
+      </article>
+
+      <article data-title="Refunds and cancellations" id="refunds" hidden>
+        <div class="short"><b>In short</b>Cancel early enough and you get your money back.</div>
+        <h2>If you cancel</h2>
+        <p>Cancel at least <span class="todo">number of hours</span> before your session for a full refund. Later than that: <span class="todo">what happens</span>.</p>
+        <h2>If we cancel or miss it</h2>
+        <p>You get a full refund or a new time, whichever you prefer.</p>
+        <h2>If the call did not work</h2>
+        <p>Write to us within <span class="todo">number of days</span> and we will look at it.</p>
+        <h2>How refunds arrive</h2>
+        <p>Money returns the way you paid, usually within <span class="todo">number of days</span>.</p>
+      </article>
+
+      <article data-title="Disclaimer" id="disclaimer" hidden>
+        <div class="short"><b>In short</b>Listenr is not therapy and not an emergency service.</div>
+        <h2>Not medical care</h2>
+        <p>Listeners are not acting as doctors, psychologists or counsellors. A session does not replace professional help.</p>
+        <h2>In a crisis</h2>
+        <p>If you or someone else is in danger, call <a href="tel:112"><u>112</u></a>. For mental health support at any hour, call Tele-MANAS on <a href="tel:14416"><u>14416</u></a>.</p>
+      </article>
+
+      <p class="draft"><i class="ph ph-pencil-simple"></i><span>Draft wording for design. Highlighted parts are still to be decided, and a lawyer should check all of it before launch.</span></p>
+      <p style="margin-top:20px"><a class="btn quiet" href="LISTENR-contact.html"><i class="ph ph-envelope-simple"></i>Ask us about this</a></p>
+    </div>
+  </main>
+</div>
+
+<script src="https://unpkg.com/lenis@1.1.13/dist/lenis.min.js"></script>
+<script>
+  const doc = new URLSearchParams(location.search).get('doc');
+  const art = document.querySelector(`article#${['terms', 'privacy', 'refunds', 'disclaimer'].includes(doc) ? doc : 'terms'}`);
+  art.hidden = false;
+  document.getElementById('title').textContent = art.dataset.title;
+  document.querySelector(`[data-doc="${art.id}"]`).setAttribute('aria-current', 'page');
+</script>
+<script src="listenr-app.js"></script>
+</body>
+</html>

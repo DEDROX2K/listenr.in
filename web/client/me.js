@@ -6,27 +6,10 @@ export default async function init() {
   const { toast, reduceMotion } = window.Listenr;
 
   /* ---------- Settings, kept on this device ---------- */
-  const DEFAULTS = { callType: 'voice', lang: 'en', remind: true, checkins: true, quiet: false, anon: true, lock: false };
+  const DEFAULTS = { callType: 'voice', lang: 'en' };
   let settings = { ...DEFAULTS };
   try { settings = { ...DEFAULTS, ...JSON.parse(localStorage.getItem('listenr-settings') || '{}') }; } catch {}
   const save = () => { try { localStorage.setItem('listenr-settings', JSON.stringify(settings)); } catch {} };
-
-  const SAID = {
-    remind: ['Reminders on', 'Reminders off'], checkins: ['Check-ins on', 'Check-ins off'],
-    quiet: ['Quiet hours on', 'Quiet hours off'], anon: ['You’re anonymous to listeners', 'Listeners will see your name'],
-    lock: ['App lock on', 'App lock off'],
-  };
-  document.querySelectorAll('.switch').forEach(s => {
-    const k = s.dataset.key;
-    s.setAttribute('aria-checked', settings[k]);
-    s.addEventListener('click', () => {
-      settings[k] = !settings[k];
-      s.setAttribute('aria-checked', settings[k]);
-      save();
-      toast(SAID[k][settings[k] ? 0 : 1], settings[k] ? 'check-circle' : 'minus-circle');
-      if (k === 'anon') paintAnon();
-    });
-  });
 
   function placeThumb(c, instant) {
     const on = c.querySelector(`[data-v="${settings[c.dataset.key]}"]`);
@@ -49,11 +32,6 @@ export default async function init() {
   });
   document.fonts?.ready.then(() => document.querySelectorAll('.choice').forEach(c => placeThumb(c, true)));
 
-  function paintAnon() {
-    document.querySelector('#anonLine span').textContent = settings.anon ? 'Anonymous to listeners' : 'Listeners see your name';
-    document.querySelector('#anonLine i').className = `ph ph-${settings.anon ? 'mask-happy' : 'user'}`;
-  }
-  paintAnon();
 
   // Saved listeners come from the Listeners screen
   let saved = [];
@@ -75,7 +53,7 @@ export default async function init() {
     const [msg, icon] = b.dataset.toast.split('|');
     toast(msg, icon);
   }));
-  document.getElementById('edit').addEventListener('click', () => toast('Name, pronouns and photo are edited here', 'pencil-simple'));
+  document.getElementById('clearFeels').addEventListener('click', () => { localStorage.removeItem('listenr-feels'); toast('Cleared from this phone', 'broom'); });
   let armT;
   document.getElementById('logout').addEventListener('click', e => {
     const b = e.currentTarget, span = b.querySelector('span');
@@ -90,7 +68,7 @@ export default async function init() {
   const appbar = document.getElementById('appbar');
   new IntersectionObserver(([e]) => appbar.classList.toggle('scrolled', !e.isIntersecting), { rootMargin: '-120px 0px 0px 0px' })
     .observe(document.getElementById('band'));
-  document.getElementById('bell').addEventListener('click', () => toast('No new notifications', 'bell'));
+  document.getElementById('bell').addEventListener('click', () => location.assign('/notifications'));
 
   const member = await currentMember();
   const name = member?.contact?.firstName || member?.profile?.nickname || (member ? 'You' : 'Guest');

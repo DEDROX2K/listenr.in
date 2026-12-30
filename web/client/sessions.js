@@ -1,5 +1,5 @@
 // Behaviour for the sessions screen, ported from docs/LISTENR-bookings.html
-import { PRICE_LABEL, initials, mySessions, canJoin, joinCall, timeRange } from '../lib/data';
+import { PRICE_LABEL, initials, mySessions, canJoin, timeRange } from '../lib/data';
 import { isSignedIn, signIn, cancelBooking } from '../lib/wix';
 
 export default async function init() {
@@ -139,7 +139,7 @@ export default async function init() {
         groupBy(up, c => c.at < weekEnd ? 'This week' : c.at < new Date(weekEnd.getTime() + 7 * 864e5) ? 'Next week' : 'Later').forEach(g => {
           html += `<p class="group-label">${g.k}</p><ul class="rows">${g.items.map((c, i) => `<li class="reveal in${c.fresh ? " fresh" : ""}">${rowHTML(c)}${c === up[0] ? `
             <div class="next-actions">
-              <button class="pill join" data-act="join" data-id="${c.id}" aria-disabled="${!canJoin(c)}"><i class="ph ph-phone"></i>${canJoin(c) ? 'Join' : 'Opens 10 min before'}</button>
+              <button class="pill join" data-act="join" data-id="${c.id}"><i class="ph ph-phone"></i>${canJoin(c) ? 'Join' : 'Get ready'}</button>
             </div>` : ''}</li>`).join('')}</ul>`;
         });
       }
@@ -187,7 +187,7 @@ export default async function init() {
     const act = e.target.closest('[data-act]');
     if (act) {
       if (act.dataset.act === 'signin') signIn('/sessions');
-      if (act.dataset.act === 'join') { joinCall(calls.find(x => x.id === act.dataset.id), toast); }
+      if (act.dataset.act === 'join') { location.assign(`/call?id=${encodeURIComponent(act.dataset.id)}`); }
       return;
     }
     const row = e.target.closest('.row');
@@ -220,13 +220,14 @@ export default async function init() {
     if (c.status === 'upcoming') {
       html += `
         <div class="sheet-actions">
-          <button class="pill primary" data-s="join" aria-disabled="${!canJoin(c)}"><i class="ph ph-phone"></i>${canJoin(c) ? 'Join' : 'Opens 10 min before'}</button>
+          <button class="pill primary" data-s="join"><i class="ph ph-phone"></i>${canJoin(c) ? 'Join' : 'Get ready'}</button>
           ${c.canCancel ? '<button class="pill danger" data-s="cancel"><i class="ph ph-calendar-x"></i><span>Cancel</span></button>' : ''}
         </div>`;
     } else {
       html += `
         <div class="sheet-actions">
           <a class="pill primary" href="/book"><i class="ph ph-arrow-counter-clockwise"></i>Book again</a>
+          ${c.status === 'done' ? `<a class="pill" href="/after?id=${encodeURIComponent(c.id)}"><i class="ph ph-smiley"></i>How did it feel?</a>` : ''}
         </div>`;
     }
     return html;
@@ -271,7 +272,7 @@ export default async function init() {
     }
     const s = e.target.closest('[data-s]');
     if (!s) return;
-    if (s.dataset.s === 'join') joinCall(current, toast);
+    if (s.dataset.s === 'join') location.assign(`/call?id=${encodeURIComponent(current.id)}`);
     if (s.dataset.s === 'cal') toast('Added to your calendar', 'calendar-check');
     if (s.dataset.s === 'receipt') toast('Receipt saved', 'download-simple');
     if (s.dataset.s === 'report') toast('Our team will reach out within a day', 'flag');
@@ -327,7 +328,7 @@ export default async function init() {
   const appbar = document.getElementById('appbar');
   new IntersectionObserver(([e]) => appbar.classList.toggle('scrolled', !e.isIntersecting), { rootMargin: '-120px 0px 0px 0px' })
     .observe(document.getElementById('band'));
-  document.getElementById('bell').addEventListener('click', () => toast('Annanya confirmed your call', 'bell'));
+  document.getElementById('bell').addEventListener('click', () => location.assign('/notifications'));
   // Arriving from a fresh booking: show its month, then glide down to it
   const fresh = calls.find(c => c.fresh);
   if (fresh) month = new Date(fresh.at.getFullYear(), fresh.at.getMonth(), 1);

@@ -111,7 +111,7 @@ export async function checkout({ serviceId, scheduleId, start, end, resource }) 
       },
       timezone,
     },
-    callbacks: { postFlowUrl: `${location.origin}/sessions`, thankYouPageUrl: `${location.origin}/sessions?booked=1` },
+    callbacks: { postFlowUrl: `${location.origin}/sessions`, thankYouPageUrl: `${location.origin}/booked` },
   });
   location.assign(redirectSession.fullUrl);
 }
@@ -129,4 +129,9 @@ export async function fetchMyBookings() {
 export async function cancelBooking(id, revision) {
   const wix = await client();
   await wix.bookings.cancelBooking(id, { revision });
+}
+
+export async function updateProfile(id, { firstName, lastName, nickname }) {
+  const wix = await client();
+  await wix.members.updateMember(id, { contact: { firstName, lastName }, profile: { nickname } });
 }
