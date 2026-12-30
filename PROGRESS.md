@@ -66,6 +66,10 @@ A brand new look for Listenr. Wix keeps doing the work behind the scenes: bookin
 - After a call: replies to how you feel, with help numbers if you feel heavier.
 - Put on the test site.
 
+### Step 10: Added a phone view button
+- On computers, a button at the top left shows any page in a phone frame.
+- It is for design review, and should be removed before launch.
+
 ## 5. What works and what is not tested
 
 | Works | Not tested yet |
