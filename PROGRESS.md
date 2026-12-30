@@ -1,34 +1,79 @@
 # Listenr: new website progress
 
-**Goal:** a brand new look for Listenr. Wix keeps running the behind-the-scenes work (bookings, payments, emails).
-
-## Done
-- Designed the new screens.
-- Planned how the new website connects to Wix.
-- Saved the project online (GitHub).
-- Built a working preview: home, listeners, booking, my sessions, profile, sign in and payment problem screens.
-- Created a practice copy in Wix ("Listenr Test") with two pretend listeners and one session.
-- Connected the preview to the practice copy: it now shows its listeners and free times.
-
-## Now
-- Sign in works and takes you to the Wix booking form.
-- A test booking needs a second email: Wix will not let the owner account book.
-- Putting the site online needs a Vercel sign in.
-
-## Next
-1. Test one full booking, from payment to call link.
-2. Put the new website online.
-
-## Still to decide
-- The practice copy charges in British pounds; it needs to be set to rupees.
-- Paying for a Wix plan on the practice copy: Wix needs one before it takes online bookings.
-- Price and length of a session.
-- Google Meet or Zoom for calls.
-- Which stories and reviews are real enough to show.
-
-## Good to know
-- The live website has not been changed.
-- The preview shows pretend listeners from the practice copy.
-- Calls inside the app are a future goal.
-
 _Last updated: 30 December 2026_
+
+## 1. The goal
+A brand new look for Listenr. Wix keeps doing the work behind the scenes: bookings, payments and emails.
+
+## 2. Where we are
+- The new website is online for testing: https://listenr-in.vercel.app
+- People can see listeners, see free times and sign in.
+- Booking does not finish yet. Wix needs a paid plan first.
+- The live website has not been changed.
+
+## 3. The three pieces
+| Piece | What it does |
+|---|---|
+| New website | What people see and tap |
+| Wix | Keeps listeners, times, bookings, payments and emails |
+| GitHub and Vercel | GitHub stores the website's files. Vercel puts them online |
+
+## 4. What we did, step by step
+
+### Step 1: Designed the screens
+- Home, listeners, booking, my sessions, profile, sign in and payment problem.
+- Saved the project on GitHub.
+
+### Step 2: Built a working preview
+- Turned the designs into a real website, first with made-up information.
+
+### Step 3: Made a practice copy in Wix
+- Named it "Listenr Test".
+- Added two pretend listeners and one session of 45 minutes.
+- This keeps the live website safe.
+
+### Step 4: Connected the website to the practice copy
+- Listeners and free times now come from Wix.
+- Sign in works.
+- "Confirm" opens Wix's own booking form.
+- Removed things Wix cannot save: session notes, mood check-ins and "Reschedule".
+- Hid listener topics and languages, because Wix listeners do not have them.
+
+### Step 5: Put it online
+- Saved the new website on GitHub.
+- Put it online with Vercel, on the free plan.
+- Told Wix to allow the new web address.
+
+### Step 6: Tried to book
+- The owner's account cannot book. We used a customer account instead.
+- Wix refused a paid session and a free session.
+- Reason: the practice copy needs a paid Wix plan to take online bookings.
+
+## 5. What works and what is not tested
+
+| Works | Not tested yet |
+|---|---|
+| Seeing listeners and free times | Finishing a booking |
+| Signing up and signing in | Paying |
+| Opening the booking form | A booking showing in "My Sessions" |
+| | Joining a call |
+| | Cancelling a booking |
+| | Logging out on the online version |
+
+## 6. What comes next
+1. Get a paid Wix plan for the practice copy.
+2. Connect Google Meet or Zoom for calls.
+3. Test one full booking, from payment to call link.
+4. Compare the practice copy with the live setup.
+
+## 7. Still to decide
+- **Paid Wix plan:** buy it for the practice copy or not.
+- **Money:** Wix is set to British pounds. It needs to be rupees.
+- **Price:** the practice session is free for now. It was 499. Confirm the real price and length.
+- **Calls:** Google Meet or Zoom.
+- **Stories and reviews:** which ones are real enough to show.
+- **Vercel plan:** the free plan is meant for non-business use. Check this before real customers pay.
+
+## 8. Later
+- Calls inside the app, so people never have to leave it.
+- What listeners see and use (not planned yet).
