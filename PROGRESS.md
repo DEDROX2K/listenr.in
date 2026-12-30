@@ -51,13 +51,20 @@ A brand new look for Listenr. Wix keeps doing the work behind the scenes: bookin
 
 ### Step 7: Added the screens needed before launch
 - Terms and privacy, contact, booking confirmed, page not found, error and offline.
-- Built and checked on this computer. Not yet put online.
+- Built, checked and put on the test site.
 
 ### Step 8: Built the rest of the planned screens
 - Before and after the call, notifications, first visit, edit profile, receipts, help, delete account, join as a listener.
 - A page called "screens" lists every screen for design review.
 - Removed settings from "Me" that the website cannot do: reminders, check-ins, quiet hours, staying anonymous and app lock.
 - Not working yet: reviews, delete account and listener applications.
+
+### Step 9: First design pass, phone first
+- Home: less empty space, clearer steps, fewer buttons that did nothing.
+- Each listener now has a full page instead of a pull-up panel.
+- Booking: shows names, length and price, with a smaller calendar.
+- After a call: replies to how you feel, with help numbers if you feel heavier.
+- Put on the test site.
 
 ## 5. What works and what is not tested
 

@@ -373,3 +373,31 @@
     *, *::before, *::after { animation: none !important; transition: none !important; }
     .intro { opacity: 1; transform: none; filter: none; }
   }
+
+  /* Design pass: named listeners, and a calendar that leaves the times in view */
+  .topbar { padding-top: 20px; }
+  .head { padding: 16px 8px 0; }
+  .head h1 { font-size: 30px; }
+  .head p { margin-top: 4px; font-size: 14px; color: var(--ink-soft); }
+  .card { margin-top: 14px; padding: 16px; border-radius: 24px; }
+  .selected-line a { float: right; font-size: 13px; color: var(--sea-deep); text-decoration: underline; }
+  .avatars { display: flex; gap: 14px; overflow-x: auto; margin-top: 12px; padding: 4px; scrollbar-width: none; }
+  .av { flex: none; width: 56px; height: auto; display: block; background: none; font-size: 12px; }
+  .av::after { display: none; }
+  .av .face { display: grid; place-items: center; width: 48px; height: 48px; margin: 0 auto 4px; border-radius: 16px; background: #dcdfe2; font-size: 15px; border: 2px solid transparent; transition: border-color .8s var(--ease); }
+  .av[aria-pressed="true"] .face { border-color: var(--sea); }
+  .listener-meta { margin-top: 10px; }
+  .month-nav { margin-top: 18px; }
+  .month-nav button, .month-label { height: 40px; }
+  .month-nav button { width: 40px; }
+  .month-label { font-size: 17px; }
+  .cal { padding: 12px 10px 4px; }
+  .weekdays { font-size: 13px; padding-bottom: 6px; }
+  .day { height: 40px; font-size: 15px; }
+  .day::before { width: 34px; height: 34px; }
+  .puck { width: 40px; height: 40px; }
+  .time { margin-top: 14px; }
+  .listener-meta { display: none; }
+  .day { height: 36px; }
+  .puck { width: 36px; height: 36px; }
+  .day::before { width: 32px; height: 32px; }

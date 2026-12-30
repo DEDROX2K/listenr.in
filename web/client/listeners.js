@@ -2,7 +2,7 @@
 import { LISTENERS, initials } from '../lib/data';
 
 export default function init() {
-  const { lenis, toast, reduceMotion, afterAnim } = window.Listenr;
+  const { toast, reduceMotion, afterAnim } = window.Listenr;
   const DAYS = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'];
   const first = n => n.split(' ')[0];
   const now = new Date();
@@ -23,7 +23,6 @@ export default function init() {
     return `${diff === 0 ? 'Today' : diff === 1 ? 'Tomorrow' : DAYS[d.getDay()]} ${fmtT(d)}`;
   }
   const isToday = d => d?.toDateString() === now.toDateString();
-  const bookHref = (l, at) => `/book?listener=${l.id}${at ? `&at=${encodeURIComponent(at.toISOString())}` : ''}`;
 
   /* ---------- Filters, sort, list ---------- */
   const filters = { today: false, online: false, fav: false, topic: null, q: '' };
@@ -125,60 +124,12 @@ export default function init() {
     paintList(true);
   });
 
-  /* ---------- Profile sheet ---------- */
-  const sheet = document.getElementById('sheet');
-  const scrim = document.getElementById('scrim');
-  const body = document.getElementById('sheetBody');
-  function profileHTML(l) {
-    const slots = l.slots.slice(0, 3).map(s => s.start);
-    return `
-      <div class="p-head">
-        <span class="av-wrap"><span class="avatar">${initials(l.name)}</span></span>
-        <div><h2 id="pName">${l.name}</h2><p>${l.tagline}</p></div>
-      </div>
-      ${l.bio ? `<div class="p-sec"><h3>About</h3><p>${l.bio}</p></div>` : ''}
-      <div class="p-sec"><h3>Next free</h3><div class="slots">${slots.map(s => `<a class="pill" href="${bookHref(l, s)}"><i class="ph ph-clock"></i>${freeLabel(s)}</a>`).join('')}</div></div>
-      <div class="p-actions">
-        <a class="pill primary" href="${bookHref(l)}"><i class="ph ph-chat-circle-dots"></i>Book ${first(l.name)}</a>
-        ${favBtn(l)}
-      </div>`;
-  }
-  let openId = null;
-  function openSheet(id) {
-    const l = L.find(x => x.id === id);
-    if (!l) return;
-    openId = id;
-    body.innerHTML = profileHTML(l);
-    body.scrollTop = 0;
-    sheet.style.transform = '';
-    sheet.classList.add('open');
-    scrim.classList.add('open');
-    lenis?.stop();
-  }
-  function closeSheet() {
-    sheet.style.transform = '';
-    sheet.classList.remove('open');
-    scrim.classList.remove('open');
-    lenis?.start();
-    openId = null;
-  }
-  scrim.addEventListener('click', closeSheet);
-  document.getElementById('close').addEventListener('click', closeSheet);
-  addEventListener('keydown', e => { if (e.key === 'Escape' && openId) closeSheet(); });
-  const grab = document.getElementById('grab');
-  let dragY = null, dragStart = 0;
-  grab.addEventListener('pointerdown', e => { dragY = 0; dragStart = e.clientY; sheet.classList.add('dragging'); grab.setPointerCapture(e.pointerId); });
-  grab.addEventListener('pointermove', e => { if (dragY == null) return; dragY = Math.max(0, e.clientY - dragStart); sheet.style.transform = `translate(-50%, ${dragY}px)`; });
-  const endDrag = () => { if (dragY == null) return; sheet.classList.remove('dragging'); if (dragY > 110) closeSheet(); else sheet.style.transform = ''; dragY = null; };
-  grab.addEventListener('pointerup', endDrag);
-  grab.addEventListener('pointercancel', endDrag);
-
   // One click handler for opening profiles, favourites and reset
   document.addEventListener('click', e => {
     const fav = e.target.closest('[data-fav]');
     if (fav) { toggleFav(fav.dataset.fav, fav); return; }
     const open = e.target.closest('[data-open]');
-    if (open) { openSheet(open.dataset.open); return; }
+    if (open) { location.assign(`/listener?id=${open.dataset.open}`); return; }
     if (e.target.closest('#reset')) {
       Object.assign(filters, { today: false, online: false, fav: false, topic: null, q: '' });
       q.value = ''; box.classList.remove('has');
@@ -202,7 +153,8 @@ export default function init() {
     document.querySelectorAll("[data-t]").forEach(x => x.setAttribute("aria-pressed", x.dataset.t === topic));
   }
   paintList(false);
+  // Older links opened a sheet here
   const deep = new URLSearchParams(location.search).get('open');
-  if (deep) setTimeout(() => openSheet(deep), 500);
+  if (deep) location.replace(`/listener?id=${encodeURIComponent(deep)}`);
 
 }

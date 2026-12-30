@@ -58,7 +58,6 @@ export default async function init() {
     }
     paint(); setInterval(paint, 15000);
   }
-  document.querySelectorAll('[data-msg]').forEach(b => b.addEventListener('click', () => toast(b.dataset.msg, b.dataset.icon)));
 
   // Free today, or the next free times if nobody is free today
   const PEOPLE = LISTENERS.filter(l => l.free).sort((a, b) => a.free - b.free).slice(0, 6);
@@ -71,7 +70,7 @@ export default async function init() {
     const el = document.createElement('div');
     el.className = 'person';
     el.innerHTML = `
-      <a href="/listeners?open=${id}" aria-label="${name}">
+      <a href="/listener?id=${id}" aria-label="${name}">
         <span class="avatar">${initials(name)}</span>
         
         <span class="p-name">${name.split(' ')[0]}</span>

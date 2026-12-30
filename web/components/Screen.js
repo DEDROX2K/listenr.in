@@ -8,7 +8,7 @@ const read = file => fs.readFileSync(path.join(process.cwd(), file), 'utf8');
 // Screens link to each other with plain <a> tags, so each one loads with only its own styles.
 export default function Screen({ name, extra, shared = true, script = true }) {
   const css = (shared ? read('styles/app.css') : '') + (extra ? read(`styles/${extra}.css`) : '') + (fs.existsSync(path.join(process.cwd(), `styles/${name}.css`)) ? read(`styles/${name}.css`) : '');
-  const tab = { home: 'home', sessions: 'bookings', listeners: 'listeners', me: 'profile', legal: 'profile', contact: 'profile', booked: 'bookings', call: 'bookings', after: 'bookings', notifications: 'home', welcome: 'home', profile: 'profile', receipts: 'profile', help: 'profile', delete: 'profile', join: 'profile', screens: 'home' }[name];
+  const tab = { home: 'home', sessions: 'bookings', listeners: 'listeners', listener: 'listeners', me: 'profile', legal: 'profile', contact: 'profile', booked: 'bookings', call: 'bookings', after: 'bookings', notifications: 'home', welcome: 'home', profile: 'profile', receipts: 'profile', help: 'profile', delete: 'profile', join: 'profile', screens: 'home' }[name];
   return (
     <>
       <style dangerouslySetInnerHTML={{ __html: css }} />

@@ -12,7 +12,10 @@
         <p class="q">How do you feel now? <small><i class="ph ph-lock-simple"></i>Stays on this phone</small></p>
         <div class="feel" id="feel" role="group" aria-label="How do you feel now?"></div>
       </section>
-      <p class="label">A few words for <span id="who"></span> (optional)</p>
+      <div class="reply" id="reply" aria-live="polite" hidden></div>
+      <div class="actions"><a class="btn" href="/book">Book another session</a></div>
+      <details class="words">
+        <summary><span>Leave a few words for <span id="who"></span></span><i class="ph ph-caret-down"></i></summary>
       <form id="review">
         <div class="chips">
           <label><input type="checkbox" name="tag" value="Felt heard"><span>Felt heard</span></label>
@@ -23,8 +26,8 @@
         <label class="field">Anything else<textarea name="note"></textarea></label>
         <button class="btn" type="submit">Send review</button>
       </form>
+      </details>
       <div class="actions">
-        <a class="btn quiet" href="/book">Book again</a>
         <a class="btn quiet" href="/">Back to home</a>
       </div>
     </div>

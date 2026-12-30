@@ -198,3 +198,12 @@
   .crisis i { flex: none; font-size: 19px; color: var(--pink-deep); margin-top: 1px; }
   .crisis a { color: var(--ink); font-weight: 700; }
   .fine { padding: 14px 20px calc(var(--tabbar-h) + 40px + var(--safe-b)); font-size: 11px; color: var(--ink-faint); }
+
+  /* Design pass: a peek of the next section under the hero, and tighter bands */
+  .hero { min-height: 86svh; }
+  .upnext:has(> .card[hidden]) { padding-top: 0; background: none; }
+  .upnext:has(> .card[hidden]) + .section { padding-top: 24px; }
+  .acts .pill:not(.join) { background: var(--sea-mist); color: var(--sea-deep); }
+  .reviews { padding: 40px 20px 44px; }
+  .topics { padding-top: 56px; }
+  .breathe { padding: 44px 20px; }

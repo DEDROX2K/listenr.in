@@ -1,0 +1,14 @@
+.who-band { text-align: center; padding-bottom: 68px; }
+.who-band .avatar { background: rgba(255,255,255,.88); margin-bottom: 12px; }
+.facts-row { list-style: none; display: flex; justify-content: space-around; text-align: center; padding: 14px 8px; }
+.facts-row i { display: block; font-size: 22px; color: var(--pink-deep); }
+.facts-row b { display: block; margin-top: 4px; }
+.facts-row small { display: block; font-size: 12px; color: var(--ink-soft); }
+.day-row + .day-row { margin-top: 14px; }
+.day-row h2 { font-size: 14px; margin-bottom: 8px; }
+.day-row div { display: flex; flex-wrap: wrap; gap: 8px; }
+.day-row a { padding: 9px 14px; border-radius: 999px; background: #fff; border: 1px solid var(--line); font-size: 14px; }
+.stick { position: sticky; bottom: calc(var(--tabbar-h) + 22px + var(--safe-b)); z-index: 10; margin-top: 24px; }
+.stick .btn { box-shadow: 0 8px 24px rgba(40, 60, 45, .22); }
+.who-band h1, .who-band p { color: var(--ink); }
+.who-band p { opacity: .8; }

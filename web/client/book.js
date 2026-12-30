@@ -1,5 +1,5 @@
 // Behaviour for the book screen, ported from docs/LISTENR-book.html
-import { LISTENERS as PEOPLE, SESSION_MINUTES, initials } from '../lib/data';
+import { LISTENERS as PEOPLE, SESSION_MINUTES, PRICE_LABEL, initials } from '../lib/data';
 import { checkout, isSignedIn, signIn } from '../lib/wix';
 
 export default function init() {
@@ -91,7 +91,7 @@ export default function init() {
   LISTENERS.forEach(([name, , [a, b]], i) => {
     const btn = document.createElement('button');
     btn.className = 'av';
-    btn.textContent = initials(name);
+    btn.innerHTML = `<span class="face">${initials(name)}</span><span class="nm">${name.split(' ')[0]}</span>`;
     btn.setAttribute('aria-label', name);
     btn.setAttribute('aria-pressed', 'false');
     btn.addEventListener('click', () => chooseListener(i));
@@ -102,6 +102,7 @@ export default function init() {
     sel.li = i;
     [...avWrap.children].forEach((b, n) => b.setAttribute('aria-pressed', n === i));    const [name, tag, [a, b]] = LISTENERS[i];
     roll(document.getElementById('selName'), name);
+    document.getElementById('about').href = `/listener?id=${PEOPLE[i].id}`;
     roll(document.getElementById('selTag'), tag);
     const next = firstFreeDate(i, today);
     roll(document.getElementById('selNext'), next ? shortDate(next) : '—');
@@ -163,7 +164,7 @@ export default function init() {
     if (!cell) { puck.classList.add('hidden'); return; }
     const wasHidden = puck.classList.contains('hidden');
     if (wasHidden) puck.classList.add('instant');
-    puck.style.transform = `translate(${cell.offsetLeft + cell.offsetWidth / 2 - 25}px, ${cell.offsetTop + cell.offsetHeight / 2 - 25}px)${wasHidden ? ' scale(.6)' : ''}`;
+    puck.style.transform = `translate(${cell.offsetLeft + cell.offsetWidth / 2 - 18}px, ${cell.offsetTop + cell.offsetHeight / 2 - 18}px)${wasHidden ? ' scale(.6)' : ''}`;
     if (wasHidden) {
       puck.offsetWidth;
       puck.classList.remove('instant', 'hidden');
@@ -433,6 +434,7 @@ export default function init() {
   });
 
   /* ---------- Boot ---------- */
+  document.getElementById('terms').textContent = `${SESSION_MINUTES} minutes, online${PRICE_LABEL ? ` · ${PRICE_LABEL}` : ''}. Take your time.`;
   buildDays();
   measure();
   // Open with the listener chosen on the Listeners screen, if any
