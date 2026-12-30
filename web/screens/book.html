@@ -1,0 +1,90 @@
+<div class="frame">
+  <div class="glow" aria-hidden="true"></div>
+
+  <div class="topbar intro">
+    <a class="back" href="/" aria-label="Back to home">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg>
+    </a>
+  </div>
+
+  <header class="head">
+    <h1 class="serif intro" style="--d:1">Choose your timings!</h1>
+    <p class="intro" style="--d:2">Select the time and date you want the call to be!<br>Take your time ;)</p>
+  </header>
+
+  <section class="card intro" style="--d:3" aria-label="Listeners">
+    <p class="selected-line">You selected: <span class="roll" id="selName"></span></p>
+    <div class="avatars" id="avatars"></div>
+    <p class="listener-meta"><span id="selTag" class="roll"></span><span>·</span><span>Next free <span id="selNext" class="roll"></span></span></p>
+  </section>
+
+  <div class="month-nav intro" style="--d:4">
+    <button id="prevM" aria-label="Previous month"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg></button>
+    <div class="month-label"><span class="roll" id="monthLabel"></span></div>
+    <button id="nextM" aria-label="Next month"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5l7 7-7 7"/></svg></button>
+  </div>
+  <section class="card cal intro" style="--d:5" aria-label="Calendar">
+    <div class="weekdays"><span>Sun</span><span>Mon</span><span>Tue</span><span>Wed</span><span>Thu</span><span>Fri</span><span>Sat</span></div>
+    <div class="days-wrap">
+      <div class="puck hidden instant" id="puck"></div>
+      <div class="days" id="days"></div>
+    </div>
+    <p class="cal-empty" id="calEmpty"></p>
+  </section>
+
+  <section class="card time intro" style="--d:6" aria-label="Time">
+    <div class="time-head">
+      <div class="time-pill" id="timePill">–</div>
+      <div class="seg" id="seg" data-mode="arc">
+        <span class="thumb"></span>
+        <button aria-pressed="true" data-mode="arc" aria-label="Dial view">
+          <svg width="24" height="14" viewBox="0 0 24 14" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M3 11c5-8 13-8 18 0"/></svg>
+        </button>
+        <button aria-pressed="false" data-mode="list" aria-label="List view">
+          <svg width="20" height="16" viewBox="0 0 20 16" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M3 3h14M3 8h14M3 13h14"/></svg>
+        </button>
+      </div>
+    </div>
+    <div class="views">
+      <div class="view arc" id="arc" tabindex="0" role="slider" aria-label="Start time" aria-valuemin="6" aria-valuemax="22">
+        <svg id="arcSvg" aria-hidden="true">
+          <rect id="arcWell" rx="14" fill="rgba(40, 50, 50, .045)"/>
+          <path id="arcBase" fill="none" stroke="#e3ddd4" stroke-width="4" stroke-linecap="round"/>
+          <g id="arcAvail" fill="none" stroke="#c9dcc6" stroke-width="9" stroke-linecap="round"></g>
+          <path id="arcSel" class="window" fill="none" stroke="var(--sea)" stroke-width="9" stroke-linecap="round"/>
+          <circle id="arcDot" r="12" fill="var(--sea)" stroke="#fff" stroke-width="3"/>
+        </svg>
+        <div id="arcLabels"></div>
+        <p class="hint" id="hint">Drag to choose · green is free</p>
+      </div>
+      <div class="view list off" id="list" aria-label="Available start times"></div>
+    </div>
+  </section>
+
+</div>
+
+<section class="summary" aria-label="Call description" aria-live="polite">
+  <span class="mini" id="dAv"></span>
+  <span class="sum-txt">
+    <span class="sum-name"><span class="roll" id="dName"></span></span>
+    <span class="sum-rel"><span class="roll" id="dRel"></span></span>
+    <span class="sum-when"><span class="roll" id="dDate"></span> · <span class="roll" id="dTime"></span></span>
+  </span>
+  <button class="cta" id="cta"><span class="roll" id="ctaText"><span>Confirm</span></span></button>
+</section>
+
+<section class="booked" id="booked" aria-live="polite" aria-labelledby="bkTitle" data-lenis-prevent hidden>
+  <div class="bk-inner">
+    <svg class="tick" viewBox="0 0 64 64" aria-hidden="true">
+      <circle cx="32" cy="32" r="28" />
+      <path d="M21 33l7.5 7.5L44 25" />
+    </svg>
+    <h2 class="bk-title" id="bkTitle">You’re booked</h2>
+    <p class="bk-sub" id="bkSub"></p>
+    <ul class="bk-facts" id="bkFacts"></ul>
+    <div class="bk-actions">
+      <a class="bk-primary" id="bkGo" href="/sessions">See my bookings</a>
+      <button class="bk-ghost" id="bkCal"><span>Add to calendar</span></button>
+    </div>
+  </div>
+</section>

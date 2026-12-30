@@ -1,0 +1,372 @@
+/* Listenr app shell: tokens, base, glass tab bar, toast, motion.
+   Shared by every Listenr screen. Icons: Phosphor (MIT), loaded per page. */
+
+:root {
+  --page: #f3eee7;
+  --cream: #fbf6f0;
+  --paper: #ffffff;
+  /* Palette shared with the website: sage green, sky blue, lavender on beige (names kept from earlier passes) */
+  --sea: #4f8560;
+  --sea-deep: #3b6b4a;
+  --sky: #a9c4e6;
+  --sea-soft: #dfe9dc;
+  --sea-mist: #e9f1e7;
+  --ink: #253038;
+  --ink-soft: #66707a;
+  --ink-faint: #c3c8cd;
+  --line: #e7e2da;
+  --pink: #c4b6e3;
+  --pink-deep: #8b77bd;
+  --pink-soft: #ede7f7;
+  --grey: #dcdfe2;      /* placeholder avatars */
+  --grey-ink: #6d757d;
+  --ease: cubic-bezier(.16, 1, .3, 1);      /* long, soft expo-out */
+  --ease-soft: cubic-bezier(.45, 0, .2, 1);  /* gentle in-out for swaps and loops */
+  --tabbar-h: 58px;
+  --safe-b: env(safe-area-inset-bottom, 0px);
+  --safe-t: env(safe-area-inset-top, 0px);
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html { -webkit-text-size-adjust: 100%; }
+html.lenis, html.lenis body { height: auto; }
+.lenis.lenis-smooth { scroll-behavior: auto !important; }
+.lenis.lenis-stopped { overflow: hidden; }
+
+/* Soft cross-screen fade (Chromium; other browsers just navigate) */
+@view-transition { navigation: auto; }
+::view-transition-old(root) { animation: vt-out .6s var(--ease-soft) both; }
+::view-transition-new(root) { animation: vt-in .9s var(--ease) both; }
+::view-transition-group(tabbar) { animation-duration: 0s; }
+@keyframes vt-out { to { opacity: 0; filter: blur(6px); transform: scale(.985); } }
+@keyframes vt-in { from { opacity: 0; filter: blur(6px); transform: translateY(18px); } }
+
+body {
+  background: var(--page);
+  color: var(--ink);
+  font-family: "Atkinson Hyperlegible Next", "Atkinson Hyperlegible", system-ui, sans-serif;
+  font-size: 15px;
+  line-height: 1.45;
+  -webkit-font-smoothing: antialiased;
+  -webkit-tap-highlight-color: transparent;
+}
+a { color: inherit; text-decoration: none; }
+button { font: inherit; color: inherit; background: none; border: 0; cursor: pointer; }
+/* No focus box on tap or click; a soft ring only when navigating by keyboard (html.kbd) */
+:focus { outline: none; }
+html.kbd :focus-visible { outline: 2px solid var(--pink-deep); outline-offset: 3px; border-radius: 999px; }
+.serif { font-family: "Lora", Georgia, serif; }
+.ph, .ph-fill, .ph-duotone { display: inline-block; line-height: 1; vertical-align: -0.125em; }
+
+/* App frame: full-bleed on phones, a phone-shaped column on desktop */
+.app {
+  position: relative;
+  max-width: 480px;
+  min-height: 100svh;
+  margin: 0 auto;
+  background: var(--cream);
+  overflow: clip; /* not hidden: hidden would break position: sticky inside */
+}
+@media (min-width: 560px) {
+  body { padding-top: 48px; }
+  .app { border-radius: 48px 48px 0 0; }
+}
+
+/* Logo: the PNG used as a mask so it can take any colour */
+.logo-mark {
+  display: inline-block;
+  width: 28px; height: 28px;
+  background: currentColor;
+  -webkit-mask: url("/images/LISTENR%20logo.png") center / contain no-repeat;
+  mask: url("/images/LISTENR%20logo.png") center / contain no-repeat;
+}
+
+/* ---------- Glass ----------
+   backdrop-filter works in Chrome/WebView on Android and Safari on iOS.
+   Anything without it gets a near-opaque fill so the bar never turns see-through mush. */
+.glass {
+      background: rgb(250 251 254 / 21%);
+    -webkit-backdrop-filter: blur(24px) saturate(180%);
+    backdrop-filter: blur(4px) saturate(100%);
+    border: 0.8px solid rgb(255 255 255 / 25%);
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, .9), inset 0 -1px 0 rgba(255, 255, 255, .25), 0 8px 28px rgba(40, 45, 40, .1);
+}
+
+@supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+  .glass { background: rgba(253, 250, 246, .95); }
+}
+
+/* ---------- Tab bar ---------- */
+.tabbar {
+  position: fixed; z-index: 40;
+  left: 50%;
+  bottom: calc(12px + var(--safe-b));
+  height: var(--tabbar-h);
+  transform: translateX(-50%);
+  display: grid;
+  grid-template-columns: repeat(4, 54px);
+  padding: 6px;
+  border-radius: 999px;
+  view-transition-name: tabbar;
+  animation: tabbar-in 1.3s var(--ease) .35s both;
+}
+.tabbar::before {
+  /* specular sheen across the top edge */
+  content: "";
+  position: absolute; inset: 0;
+  border-radius: inherit;
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.396), rgba(255, 255, 255, 0.396) 55%);
+  pointer-events: none;
+}
+@keyframes tabbar-in { from { transform: translate(-50%, 140%); } }
+.tab-blob {
+  position: absolute; top: 6px; left: 0;
+  height: calc(var(--tabbar-h) - 12px);
+  border-radius: 999px;
+  background: rgba(255, 255, 255, .75);
+  transition: transform .9s var(--ease), width .9s var(--ease);
+  will-change: transform;
+}
+.tab {
+  position: relative; z-index: 1;
+  display: grid; place-items: center;
+  color: var(--ink-soft);
+  transition: color .8s var(--ease);
+}
+.tab .ico {
+  position: relative;
+  width: 24px; height: 24px;
+  font-size: 24px;
+  transition: transform .9s var(--ease);
+}
+/* Label hint: hidden, rises above the icon for a moment when tapped */
+.tab-hint {
+  position: absolute;
+  bottom: calc(100% + 14px);
+  left: 50%;
+  padding: 5px 11px;
+  border-radius: 999px;
+  font-size: 12px;
+  font-weight: 500;
+  white-space: nowrap;
+  color: var(--ink);
+  background: #ffffff;
+  border: 1px solid var(--line);
+  box-shadow: 0 4px 14px rgba(40, 45, 40, .08);
+  opacity: 0;
+  transform: translate(-50%, 6px) scale(.92);
+  filter: blur(4px);
+  pointer-events: none;
+  transition: opacity .5s var(--ease-soft), transform .9s var(--ease), filter .5s var(--ease-soft);
+}
+.tab.hint .tab-hint { opacity: 1; transform: translate(-50%, 0); filter: blur(0); }
+.tab .ico i { position: absolute; inset: 0; transition: opacity .5s var(--ease-soft), transform .9s var(--ease); }
+.tab .ico .ph-fill { opacity: 0; transform: scale(.6); }
+.tab.is-active { color: var(--sea-deep); }
+.tab.is-active .ico .ph { opacity: 0; transform: scale(1.25); }
+.tab.is-active .ico .ph-fill { opacity: 1; transform: none; }
+.tab:active .ico { transform: scale(.86); transition-duration: .2s; }
+.tab .badge {
+  position: absolute; top: -2px; right: -5px;
+  width: 9px; height: 9px; border-radius: 50%;
+  background: var(--sea);
+  border: 2px solid #fdfaf6;
+}
+
+/* ---------- Toast ---------- */
+.toast {
+  position: fixed; z-index: 50;
+  left: 50%;
+  bottom: calc(var(--tabbar-h) + 26px + var(--safe-b));
+  max-width: calc(100% - 48px);
+  display: flex; align-items: center; gap: 10px;
+  padding: 12px 18px;
+  border-radius: 999px;
+  font-size: 15px;
+  white-space: nowrap;
+  transform: translate(-50%, 16px);
+  opacity: 0;
+  filter: blur(6px);
+  pointer-events: none;
+  transition: opacity .6s var(--ease-soft), transform 1s var(--ease), filter .6s var(--ease-soft);
+}
+.toast i { font-size: 20px; color: var(--sea-deep); }
+.toast.show { opacity: 1; transform: translate(-50%, 0); filter: blur(0); }
+
+/* ---------- Motion helpers ---------- */
+.intro {
+  opacity: 0;
+  transform: translate3d(0, 22px, 0);
+  filter: blur(8px);
+  animation: rise 1.6s var(--ease) forwards;
+  animation-delay: calc(var(--d, 0) * 110ms + 150ms);
+}
+@keyframes rise { to { opacity: 1; transform: none; filter: blur(0); } }
+
+.reveal {
+  opacity: 0;
+  transform: translate3d(0, 28px, 0);
+  filter: blur(6px);
+  transition: opacity 1.4s var(--ease-soft), transform 1.8s var(--ease), filter 1.4s var(--ease-soft);
+  transition-delay: calc(var(--i, 0) * 90ms);
+}
+.reveal.in { opacity: 1; transform: none; filter: blur(0); }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation: none !important; transition: none !important; }
+  .reveal, .intro { opacity: 1; transform: none; filter: none; }
+}
+
+/* ---------- Shared pieces: app bar, pills, labels, avatars ---------- */
+.appbar {
+  position: sticky; top: 0; z-index: 20;
+  display: flex; justify-content: space-between; align-items: center;
+  padding: calc(14px + var(--safe-t)) 16px 0;
+  margin-bottom: calc(-60px - var(--safe-t));
+  pointer-events: none;
+}
+.appbar > * { pointer-events: auto; }
+.round {
+  position: relative;
+  width: 46px; height: 46px; border-radius: 50%;
+  display: grid; place-items: center;
+  color: #fff;
+  background: rgba(79, 133, 96, .38);
+  border: 1px solid rgba(255,255,255,.3);
+  -webkit-backdrop-filter: blur(18px) saturate(150%);
+  backdrop-filter: blur(18px) saturate(150%);
+  transition: background 1.2s var(--ease-soft), color 1.2s var(--ease-soft), border-color 1.2s var(--ease-soft), transform .9s var(--ease);
+}
+.round:active { transform: scale(.92); transition-duration: .2s; }
+.round .logo-mark { width: 26px; height: 26px; }
+.round i { font-size: 21px; }
+.round .dot { position: absolute; top: 11px; right: 12px; width: 7px; height: 7px; border-radius: 50%; background: #fff; transition: background 1.2s var(--ease-soft); }
+.appbar.scrolled .round { background: rgba(253, 250, 246, .72); color: var(--sea-deep); border-color: rgba(255,255,255,.9); }
+.appbar.scrolled .round .dot { background: var(--sea); }
+
+/* Glass pill: the old site's button, used everywhere */
+.pill {
+  height: 40px;
+  padding: 0 16px 0 13px;
+  display: inline-flex; align-items: center; gap: 7px;
+  border-radius: 999px;
+  font-size: 14px;
+  white-space: nowrap;
+  background: rgba(255, 255, 255, .55);
+  border: 1px solid rgba(255, 255, 255, .8);
+  transition: transform .9s var(--ease), background .9s var(--ease), color .9s var(--ease);
+}
+.pill i { font-size: 17px; }
+.pill:active { transform: scale(.96); transition-duration: .2s; }
+.pill.on-color { color: #fff; background: rgba(255,255,255,.2); border-color: rgba(255,255,255,.3); -webkit-backdrop-filter: blur(18px); backdrop-filter: blur(18px); }
+.pill.big { height: 50px; padding: 0 22px 0 18px; font-size: 16px; }
+.pill.big i { font-size: 20px; }
+@media (hover: hover) { .pill:hover { background: rgba(255,255,255,.8); } .pill.on-color:hover { background: rgba(255,255,255,.3); } }
+.section { padding: 40px 20px 0; }
+/* Section label as a divider: centred icon and text, with soft wave lines running out to
+   both screen edges and fading away there. Assumes the section's 20px side padding. */
+.eyebrow {
+  display: flex; align-items: center; justify-content: center; gap: 6px;
+  width: calc(100% + 40px);
+  margin: 0 -20px 6px;
+  font-size: 12px;
+  letter-spacing: .04em;
+  color: var(--ink-soft);
+  white-space: nowrap;
+}
+/* The wave is a plain repeating SVG background (drawn in --wave-ink); only the soft fade
+   toward the screen edge uses a mask, and a gradient mask works on every phone browser.
+   (An SVG used *as* a mask didn't draw on some mobile browsers.) */
+.eyebrow::before, .eyebrow::after {
+  content: "";
+  display: block;
+  flex: 1 1 0;
+  min-width: 24px;
+  height: 8px;
+  opacity: .55;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='8' viewBox='0 0 16 8'%3E%3Cpath d='M0 4 Q4 1 8 4 T16 4' fill='none' stroke='%23636c7b' stroke-width='1.3'/%3E%3C/svg%3E");
+  background-repeat: repeat-x;
+  background-position: left center;
+  background-size: 16px 8px;
+  -webkit-mask-image: linear-gradient(90deg, transparent, #000 70%);
+  mask-image: linear-gradient(90deg, transparent, #000 70%);
+}
+/* On colour bands the wave turns white */
+.eyebrow.light::before, .eyebrow.light::after {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='8' viewBox='0 0 16 8'%3E%3Cpath d='M0 4 Q4 1 8 4 T16 4' fill='none' stroke='white' stroke-width='1.3'/%3E%3C/svg%3E");
+}
+.eyebrow::before { margin-right: 8px; }
+.eyebrow::after { margin-left: 8px; transform: scaleX(-1); }
+.eyebrow i { font-size: 15px; color: var(--pink-deep); }
+.head { display: flex; justify-content: space-between; align-items: flex-end; gap: 12px; }
+.h2 { margin-top: 10px; font-family: "Lora", Georgia, serif; font-size: 22px; line-height: 1.2; font-weight: 600; text-wrap: balance; }
+.more { display: inline-flex; align-items: center; gap: 3px; font-size: 13px; color: var(--ink-soft); white-space: nowrap; padding-bottom: 3px; }
+.avatar {
+  flex: none;
+  width: 42px; height: 42px; border-radius: 50%;
+  display: grid; place-items: center;
+  font-size: 14px; font-weight: 500;
+  color: var(--grey-ink);
+  background: var(--grey);
+}
+
+
+/* ---------- Bottom sheet (drag handle, scrim, close) ---------- */
+.scrim {
+  position: fixed; inset: 0; z-index: 60;
+  background: rgba(25, 30, 30, .22);
+  -webkit-backdrop-filter: blur(3px); backdrop-filter: blur(3px);
+  opacity: 0; pointer-events: none;
+  transition: opacity .7s var(--ease-soft);
+}
+.scrim.open { opacity: 1; pointer-events: auto; }
+.sheet {
+  position: fixed; z-index: 61;
+  left: 50%; bottom: 0;
+  width: min(100%, 480px);
+  max-height: 90svh;
+  display: flex; flex-direction: column;
+  border-radius: 28px 28px 0 0;
+  background: var(--cream);
+  transform: translate(-50%, 105%);
+  transition: transform .9s var(--ease);
+  will-change: transform;
+}
+.sheet.open { transform: translate(-50%, 0); }
+.sheet.dragging { transition: none; }
+.grab { flex: none; padding: 10px 0 4px; cursor: grab; touch-action: none; }
+.grab::before { content: ""; display: block; width: 38px; height: 5px; border-radius: 3px; margin: 0 auto; background: var(--line); }
+.sheet-body { overflow-y: auto; overscroll-behavior: contain; padding: 4px 20px calc(24px + var(--safe-b)); }
+.close { position: absolute; top: 14px; right: 14px; width: 36px; height: 36px; border-radius: 50%; display: grid; place-items: center; font-size: 17px; color: var(--ink-soft); background: #fff; border: 1px solid var(--line); }
+
+/* ---------- Night sky: faint twinkles and the odd shooting star ([data-sky]) ---------- */
+[data-sky] { position: relative; isolation: isolate; }
+.sky { position: absolute; inset: 0; z-index: -1; overflow: hidden; pointer-events: none; }
+.star {
+  position: absolute;
+  width: var(--s, 2px); height: var(--s, 2px);
+  border-radius: 50%;
+  background: #fff;
+  box-shadow: 0 0 6px 1px rgba(255, 255, 255, .55);
+  opacity: 0;
+  animation: twinkle var(--t, 9s) var(--ease-soft) var(--delay, 0s) infinite;
+}
+/* Mostly dark: each star glints once, briefly, somewhere in its long cycle */
+@keyframes twinkle {
+  0%, 100% { opacity: 0; transform: scale(.6); }
+  6% { opacity: var(--o, .75); transform: scale(1); }
+  13% { opacity: 0; transform: scale(.6); }
+}
+.shoot {
+  position: absolute;
+  width: 72px; height: 1.5px;
+  border-radius: 2px;
+  background: linear-gradient(90deg, rgba(255,255,255,0), rgba(255,255,255,.85));
+  transform-origin: right center;
+  opacity: 0;
+}
+@media (prefers-reduced-motion: reduce) { .star { animation: none; opacity: .35; } .shoot { display: none; } }
+
+.join[aria-disabled="true"], [data-s="join"][aria-disabled="true"], a[aria-disabled="true"] { opacity: .5; }
+
+[hidden] { display: none !important; }

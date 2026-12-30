@@ -1,0 +1,45 @@
+<div class="app">
+
+  <div class="appbar" id="appbar">
+    <a class="round intro" href="/" aria-label="Listenr home"><span class="logo-mark"></span></a>
+    <button class="round intro" style="--d:1" id="bell" aria-label="Notifications, 1 new"><i class="ph ph-bell"></i><span class="dot"></span></button>
+  </div>
+
+  <header class="band" id="band" data-sky="10">
+    <h1 class="intro" style="--d:2">Listeners</h1>
+    <p class="sub intro" style="--d:3"><i class="ph ph-waveform"></i><span id="summary">Find someone to talk to</span></p>
+  </header>
+
+  <section class="tools intro" style="--d:4">
+    <label class="search" id="searchBox">
+      <i class="ph ph-magnifying-glass"></i>
+      <input id="q" type="search" placeholder="Search by name" autocomplete="off" aria-label="Search listeners">
+      <button class="clear" id="clearQ" aria-label="Clear search"><i class="ph ph-x"></i></button>
+    </label>
+    <div class="chips" id="chips" role="group" aria-label="Filters">
+      <button class="pill" aria-pressed="false" data-f="today"><i class="ph ph-clock"></i>Free today</button>
+      <button class="pill" aria-pressed="false" data-f="fav"><i class="ph ph-heart"></i>Saved</button>
+      <span class="div"></span>
+      <button class="pill" aria-pressed="false" data-t="Career"><i class="ph ph-briefcase"></i>Career</button>
+      <button class="pill" aria-pressed="false" data-t="Relationships"><i class="ph ph-heart"></i>Relationships</button>
+      <button class="pill" aria-pressed="false" data-t="Loneliness"><i class="ph ph-moon-stars"></i>Loneliness</button>
+      <button class="pill" aria-pressed="false" data-t="Grief"><i class="ph ph-flower-lotus"></i>Grief</button>
+      <button class="pill" aria-pressed="false" data-t="Students"><i class="ph ph-student"></i>Students</button>
+      <button class="pill" aria-pressed="false" data-t="Family"><i class="ph ph-users"></i>Family</button>
+    </div>
+  </section>
+
+  <section class="favs" id="favs" aria-label="Saved listeners"></section>
+
+  <section class="tools-row">
+    <div class="count-row"><span id="count"></span><button class="sort" id="sort"><i class="ph ph-arrows-down-up"></i><span id="sortLabel">Soonest free</span></button></div>
+  </section>
+  <ul class="list" id="list"></ul>
+</div>
+
+<div class="scrim" id="scrim"></div>
+<section class="sheet" id="sheet" role="dialog" aria-modal="true" aria-labelledby="pName">
+  <div class="grab" id="grab"></div>
+  <button class="close" id="close" aria-label="Close"><i class="ph ph-x"></i></button>
+  <div class="sheet-body" id="sheetBody" data-lenis-prevent></div>
+</section>

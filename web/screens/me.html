@@ -1,0 +1,84 @@
+<div class="app">
+
+  <div class="appbar" id="appbar">
+    <a class="round intro" href="/" aria-label="Listenr home"><span class="logo-mark"></span></a>
+    <button class="round intro" style="--d:1" id="bell" aria-label="Notifications, 1 new"><i class="ph ph-bell"></i><span class="dot"></span></button>
+  </div>
+
+  <header class="band" id="band" data-sky="10">
+    <div class="me intro" style="--d:2">
+      <span class="avatar"></span>
+      <div>
+        <h1>&nbsp;</h1>
+        <p id="anonLine"><i class="ph ph-mask-happy"></i><span>Anonymous to listeners</span></p>
+      </div>
+      <button class="pill on-color" id="edit"><i class="ph ph-pencil-simple"></i>Edit</button>
+    </div>
+  </header>
+
+  <div class="facts intro" style="--d:3">
+    <span class="fact"><i class="ph ph-check-circle"></i><b id="doneN">0</b> calls done</span>
+    <span class="fact"><i class="ph ph-calendar-check"></i><span id="nextFact">…</span></span>
+    <span class="fact"><i class="ph ph-heart"></i><b id="savedN">0</b> saved</span>
+  </div>
+
+  <section class="group reveal">
+    <h2>Calls</h2>
+    <ul class="rows">
+      <li><div class="row"><i class="ph ph-phone"></i><span class="txt">Call type</span>
+        <span class="choice" data-key="callType"><span class="thumb"></span>
+          <button data-v="voice"><i class="ph ph-phone"></i>Voice</button><button data-v="video"><i class="ph ph-video-camera"></i>Video</button>
+        </span></div></li>
+      <li><div class="row"><i class="ph ph-translate"></i><span class="txt">Language<small>Listeners who speak it come first</small></span>
+        <span class="choice" data-key="lang"><span class="thumb"></span>
+          <button data-v="en">English</button><button data-v="hi">हिंदी</button>
+        </span></div></li>
+      <li><a class="row" href="/listeners"><i class="ph ph-heart"></i><span class="txt">Saved listeners</span><span class="val" id="savedVal"></span><i class="ph ph-caret-right go"></i></a></li>
+    </ul>
+  </section>
+
+  <section class="group reveal">
+    <h2>Notifications</h2>
+    <ul class="rows">
+      <li><div class="row"><i class="ph ph-bell-ringing"></i><span class="txt">Call reminders<small>30 minutes and 5 minutes before</small></span><button class="switch" role="switch" data-key="remind" aria-label="Call reminders"></button></div></li>
+      <li><div class="row"><i class="ph ph-hand-heart"></i><span class="txt">Gentle check-ins<small>A soft nudge if it’s been a while</small></span><button class="switch" role="switch" data-key="checkins" aria-label="Gentle check-ins"></button></div></li>
+      <li><div class="row"><i class="ph ph-moon-stars"></i><span class="txt">Quiet hours<small>No notifications 11 pm – 7 am</small></span><button class="switch" role="switch" data-key="quiet" aria-label="Quiet hours"></button></div></li>
+    </ul>
+  </section>
+
+  <section class="group reveal">
+    <h2>Privacy</h2>
+    <ul class="rows">
+      <li><div class="row"><i class="ph ph-mask-happy"></i><span class="txt">Stay anonymous<small>Listeners only see your first initial</small></span><button class="switch" role="switch" data-key="anon" aria-label="Stay anonymous"></button></div></li>
+      <li><div class="row"><i class="ph ph-fingerprint"></i><span class="txt">App lock<small>Fingerprint or Face ID to open</small></span><button class="switch" role="switch" data-key="lock" aria-label="App lock"></button></div></li>
+      <li><button class="row" data-toast="Your notes and reflections were cleared from this phone|broom"><i class="ph ph-broom"></i><span class="txt">Clear notes on this phone</span><i class="ph ph-caret-right go"></i></button></li>
+    </ul>
+  </section>
+
+  <section class="group reveal">
+    <h2>Payments</h2>
+    <ul class="rows">
+      <li><a class="row" href="/sessions?view=past"><i class="ph ph-receipt"></i><span class="txt">Receipts</span><i class="ph ph-caret-right go"></i></a></li>
+    </ul>
+  </section>
+
+  <section class="group reveal">
+    <h2>Help</h2>
+    <ul class="rows">
+      <li id="crisis"><button class="row" id="crisisBtn" aria-expanded="false"><i class="ph ph-lifebuoy"></i><span class="txt">Crisis helplines<small>Free, any time</small></span><i class="ph ph-caret-right go turn"></i></button>
+        <div class="more-panel" id="crisisPanel"><div class="inner">
+          <a href="tel:112">Emergency <span><i class="ph ph-phone"></i>112</span></a>
+          <a href="tel:14416">Tele-MANAS <span><i class="ph ph-phone"></i>14416</span></a>
+        </div></div></li>
+      <li><a class="row" href="/#faqH"><i class="ph ph-question"></i><span class="txt">Help &amp; FAQs</span><i class="ph ph-caret-right go"></i></a></li>
+      <li><button class="row" data-toast="We usually reply within a few hours|envelope-simple"><i class="ph ph-envelope-simple"></i><span class="txt">Contact us</span><i class="ph ph-caret-right go"></i></button></li>
+      <li><button class="row" data-toast="Terms, privacy and disclaimer open here|file-text"><i class="ph ph-file-text"></i><span class="txt">Terms, privacy &amp; disclaimer</span><i class="ph ph-caret-right go"></i></button></li>
+    </ul>
+  </section>
+
+  <div class="bye reveal">
+    <button class="pill" id="logout"><i class="ph ph-sign-out"></i><span>Log out</span></button>
+    <button class="small" data-toast="Account deletion asks you to confirm twice|warning-circle">Delete account</button>
+  </div>
+  <p class="fine">Listenr 0.1 · UI prototype</p>
+</div>

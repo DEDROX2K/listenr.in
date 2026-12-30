@@ -1,0 +1,111 @@
+<div class="app">
+
+  <div class="appbar" id="appbar">
+    <a class="round intro" href="#top" aria-label="Listenr home"><span class="logo-mark"></span></a>
+    <button class="round intro" style="--d:1" id="bell" aria-label="Notifications, 1 new"><i class="ph ph-bell"></i><span class="dot"></span></button>
+  </div>
+
+  <header class="hero" id="top" data-sky="16">
+    <div class="hero-copy" id="heroCopy">
+      <p class="greet intro" style="--d:2"><i class="ph ph-sun-horizon" id="greetIcon"></i><span id="greet">Hello</span></p>
+      <h1 class="intro" style="--d:3">Someone to listen. When you need it.</h1>
+      <!-- <p class="sub intro" style="--d:4">A safe, judgment-free space to feel a little lighter.</p> -->
+      <a class="cream-btn intro" style="--d:5" href="/book">Talk to Listener</a>
+      <!-- <a class="ghost intro" style="--d:6" href="#breathe"><i class="ph ph-wind"></i>or take a breather</a> -->
+    </div>
+  </header>
+
+  <div class="upnext">
+    <section class="card reveal" aria-label="Up next" hidden>
+      <p class="k">Up next <span class="tag pink"><span class="live"></span><span id="nCount">in 2d</span></span></p>
+      <a class="who" href="/sessions?open=next">
+        <span class="avatar">AN</span>
+        <span><span class="who-name">Annanya Nair</span><span class="who-meta" id="nWhen">Thu 12 Nov · 8:00 – 8:45 am</span></span>
+      </a>
+      <div class="acts">
+        <a class="pill join" href="LISTENR-call.html?with=Annanya%20Nair"><i class="ph ph-phone"></i>Join</a>
+        <a class="ib" href="/book" aria-label="Reschedule"><i class="ph ph-arrows-clockwise"></i></a>
+        <button class="ib" data-msg="Added to your calendar" data-icon="calendar-check" aria-label="Add to calendar"><i class="ph ph-calendar-plus"></i></button>
+        <a class="ib" href="/sessions?open=next" aria-label="Add a note"><i class="ph ph-note-pencil"></i></a>
+      </div>
+    </section>
+  </div>
+
+  <section class="section reveal" aria-labelledby="freeH">
+    <span class="eyebrow"><i class="ph ph-users-three"></i>Listeners</span>
+    <div class="head">
+      <h2 class="h2" id="freeH">Free today</h2>
+      <a class="more" href="/listeners">All <i class="ph ph-caret-right"></i></a>
+    </div>
+    <div class="strip" id="strip"></div>
+  </section>
+
+  <section class="section" aria-labelledby="howH">
+    <span class="eyebrow reveal"><i class="ph ph-path"></i>How it works</span>
+    <h2 class="h2 reveal" id="howH">Lighter in three small steps</h2>
+    <ol class="flow" data-stagger>
+      <li class="reveal"><span class="ico"><i class="ph ph-calendar-check"></i></span><div><h3>Pick a time</h3><p>Any slot that feels right.</p></div></li>
+      <li class="reveal"><span class="ico"><i class="ph ph-handshake"></i></span><div><h3>We match you</h3><p>With the best listener free then.</p></div></li>
+      <li class="reveal"><span class="ico"><i class="ph ph-ear"></i></span><div><h3>Feel heard</h3><p>A private call, at your pace.</p></div></li>
+    </ol>
+  </section>
+
+  <section class="reviews" aria-roledescription="carousel" aria-label="Anonymous reviews">
+    <span class="eyebrow light reveal"><i class="ph ph-quotes"></i>Anonymous reviews</span>
+    <div class="quote-track">
+      <figure class="quote is-active"><blockquote>“Venting to a listener made me feel like someone heard me out.”</blockquote><cite>Career</cite></figure>
+      <figure class="quote"><blockquote>“No advice, no judgment. The knot finally loosened.”</blockquote><cite>Relationships</cite></figure>
+      <figure class="quote"><blockquote>“I left clearer than I’ve felt in weeks.”</blockquote><cite>Loneliness</cite></figure>
+    </div>
+    <div class="dots">
+      <button aria-label="Review 1" aria-current="true"></button>
+      <button aria-label="Review 2"></button>
+      <button aria-label="Review 3"></button>
+    </div>
+  </section>
+
+  <section class="section topics" aria-labelledby="aloneH">
+    <span class="eyebrow reveal"><i class="ph ph-hand-heart"></i>You are not alone</span>
+    <h2 class="h2 reveal" id="aloneH">Whatever you’re carrying, it’s okay</h2>
+    <div class="chips" role="group" aria-label="Topics" data-stagger>
+      <button class="pill chip reveal" aria-pressed="true" data-note="Deadlines, expectations, the next step. Talk it through before it piles up."><i class="ph ph-briefcase"></i>Career</button>
+      <button class="pill chip reveal" aria-pressed="false" data-note="When the room feels quiet, a voice on the other end can help."><i class="ph ph-moon-stars"></i>Loneliness</button>
+      <button class="pill chip reveal" aria-pressed="false" data-note="Partners, family, friends. Untangle what’s hard to say out loud."><i class="ph ph-heart"></i>Relationships</button>
+      <button class="pill chip reveal" aria-pressed="false" data-note="No topic is too small. If it’s on your mind, it’s worth saying."><i class="ph ph-leaf"></i>Anything else</button>
+    </div>
+    <p class="chip-note" id="chipNote">Deadlines, expectations, the next step. Talk it through before it piles up.</p>
+  </section>
+
+  <section class="breathe" id="breathe" aria-labelledby="breatheH">
+    <span class="eyebrow light reveal"><i class="ph ph-wind"></i>Breathe</span>
+    <h2 class="h2 reveal" id="breatheH">It’s alright. Everything is alright.</h2>
+    <div class="orb" id="orb" aria-live="polite"><span class="orb-label" id="orbLabel">Ready</span></div>
+    <button class="pill on-color" id="breatheBtn"><i class="ph ph-play"></i><span>Start breathing</span></button>
+  </section>
+
+  <section class="section faq" aria-labelledby="faqH">
+    <span class="eyebrow reveal"><i class="ph ph-question"></i>FAQ</span>
+    <h2 class="h2 reveal" id="faqH">Questions</h2>
+    <div class="faq-list">
+      <details class="reveal" open>
+        <summary>What does a session feel like? <i class="ph ph-plus"></i></summary>
+        <div class="answer">You do most of the talking. Your listener doesn’t give advice; they help you untangle your thoughts.</div>
+      </details>
+      <details class="reveal">
+        <summary>How many sessions do I need? <i class="ph ph-plus"></i></summary>
+        <div class="answer">As many or as few as you like.</div>
+      </details>
+      <details class="reveal">
+        <summary>Are sessions confidential? <i class="ph ph-plus"></i></summary>
+        <div class="answer">Yes. Calls are private and never recorded.</div>
+      </details>
+      <details class="reveal">
+        <summary>Is this therapy? <i class="ph ph-plus"></i></summary>
+        <div class="answer">No. Listening sessions don’t diagnose or treat. They give you room to be heard.</div>
+      </details>
+    </div>
+  </section>
+
+  <p class="crisis reveal"><i class="ph ph-lifebuoy"></i><span>Not an emergency service. In crisis, call <a href="tel:112">112</a> or Tele-MANAS <a href="tel:14416">14416</a>.</span></p>
+  <p class="fine">UI prototype · © 2025–26 Listenr</p>
+</div>

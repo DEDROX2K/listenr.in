@@ -1,0 +1,81 @@
+/* ---------- Header ---------- */
+  .band {
+    padding: calc(84px + var(--safe-t)) 20px 64px;
+    color: #fff;
+    background:
+      linear-gradient(180deg, rgba(251, 246, 240, 0) 45%, var(--cream) 100%),
+      url("/images/bg13.jpg") center top / cover no-repeat,
+      #a9c4e6;
+  }
+  .me { display: flex; align-items: center; gap: 14px; }
+  .me .avatar { width: 64px; height: 64px; font-size: 22px; background: rgba(255,255,255,.35); color: #fff; border: 1px solid rgba(255,255,255,.5); }
+  .me h1 { font-family: "Lora", Georgia, serif; font-size: 26px; font-weight: 600; line-height: 1.15; }
+  .me p { font-size: 13px; color: rgba(255,255,255,.88); display: flex; align-items: center; gap: 5px; }
+  .me .pill { margin-left: auto; height: 36px; font-size: 13px; }
+
+  /* A few things about you, as soft tags */
+  .facts { display: flex; gap: 6px; flex-wrap: wrap; padding: 0 20px; margin-top: -26px; }
+  .fact { display: inline-flex; align-items: center; gap: 6px; height: 32px; padding: 0 12px; border-radius: 999px; font-size: 13px; background: #fff; border: 1px solid var(--line); }
+  .fact i { font-size: 15px; color: var(--pink-deep); }
+  .fact b { font-weight: 700; }
+
+  /* ---------- Settings ---------- */
+  .group { padding: 0 20px; margin-top: 28px; }
+  .group h2 { font-size: 12px; letter-spacing: .06em; text-transform: uppercase; color: var(--ink-soft); font-weight: 500; margin-bottom: 2px; }
+  .rows { list-style: none; }
+  .row {
+    width: 100%;
+    min-height: 54px;
+    display: flex; align-items: center; gap: 12px;
+    padding: 10px 0;
+    border-bottom: 1px solid var(--line);
+    text-align: left;
+    font-size: 15px;
+  }
+  .rows li:last-child .row { border-bottom: 0; }
+  .row > i:first-child { flex: none; width: 22px; font-size: 20px; color: var(--sea-deep); }
+  .row .txt { flex: 1; min-width: 0; }
+  .row .txt small { display: block; font-size: 12px; color: var(--ink-soft); }
+  .row .val { font-size: 13px; color: var(--ink-soft); white-space: nowrap; }
+  .row .go { color: var(--ink-faint); font-size: 16px; }
+  button.row:active, a.row:active { opacity: .6; }
+  .row.warn, .row.warn > i:first-child { color: var(--pink-deep); }
+
+  /* Switch */
+  .switch {
+    flex: none;
+    position: relative;
+    width: 46px; height: 28px;
+    border-radius: 999px;
+    background: var(--grey);
+    transition: background .7s var(--ease);
+  }
+  .switch::after {
+    content: "";
+    position: absolute; top: 3px; left: 3px;
+    width: 22px; height: 22px; border-radius: 50%;
+    background: #fff;
+    box-shadow: 0 1px 3px rgba(40, 45, 40, .2);
+    transition: transform .8s var(--ease);
+  }
+  .switch[aria-checked="true"] { background: var(--sea); }
+  .switch[aria-checked="true"]::after { transform: translateX(18px); }
+
+  /* Small segmented choice */
+  .choice { position: relative; display: flex; padding: 3px; border-radius: 999px; background: #ebe6de; }
+  .choice button { position: relative; z-index: 1; height: 28px; padding: 0 11px; font-size: 12px; color: var(--ink-soft); display: inline-flex; align-items: center; gap: 4px; transition: color .7s var(--ease); }
+  .choice button[aria-pressed="true"] { color: var(--ink); }
+  .choice .thumb { position: absolute; top: 3px; left: 0; height: 28px; border-radius: 999px; background: #fff; box-shadow: 0 1px 3px rgba(40, 45, 40, .1); transition: transform .8s var(--ease), width .8s var(--ease); }
+
+  /* Expanding helpline row */
+  .more-panel { overflow: hidden; height: 0; transition: height .8s var(--ease); }
+  .more-panel .inner { padding: 0 0 12px 34px; display: grid; gap: 8px; font-size: 14px; }
+  .more-panel a { display: flex; justify-content: space-between; align-items: center; color: var(--ink); }
+  .more-panel a span { color: var(--sea-deep); font-weight: 700; display: inline-flex; align-items: center; gap: 4px; }
+  .row .go.turn { transition: transform .8s var(--ease); }
+  .open .row .go.turn { transform: rotate(90deg); }
+
+  .bye { padding: 28px 20px 0; display: flex; flex-direction: column; align-items: center; gap: 12px; }
+  .bye .pill { background: #fff; border-color: var(--line); color: var(--pink-deep); }
+  .bye .small { font-size: 12px; color: var(--ink-soft); text-decoration: underline; text-decoration-color: var(--ink-faint); text-underline-offset: 3px; }
+  .fine { padding: 22px 20px calc(var(--tabbar-h) + 40px + var(--safe-b)); font-size: 11px; color: var(--ink-faint); text-align: center; }
