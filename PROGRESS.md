@@ -104,6 +104,13 @@ A brand new look for Listenr. Wix keeps doing the work behind the scenes: bookin
 - `/design` shows every part, Listenr’s own first. Change a part there and each screen that uses it changes.
 - Pushed to the test site on 30 December 2026.
 
+### Step 16: colours and tidier screens
+- Violet for buttons, green for "free", Lora headings and thin scrollbars.
+- One booking screen. Cards no longer show made-up hours and scores or voice bars.
+- A booked demo time is no longer offered again.
+- A list of what to finish next is in `HANDOVER.md`.
+- Pushed to the test site on 30 December 2026.
+
 ## 5. What works and what is not tested
 
 | Works | Not tested yet |

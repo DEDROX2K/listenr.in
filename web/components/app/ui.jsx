@@ -13,7 +13,7 @@ import { cn } from '@/lib/utils';
 
 const TABS = [
   ['/app', 'Home', House, ['/app', '/notifications', '/welcome']],
-  ['/sessions', 'Bookings', CalendarCheck, ['/sessions', '/book', '/booked', '/call', '/after']],
+  ['/sessions', 'Bookings', CalendarCheck, ['/sessions', '/booked', '/call', '/after']],
   ['/schedule', 'Pick a time', Clock, ['/schedule']],
   ['/listeners', 'Listeners', Users, ['/listeners', '/listener']],
 ];
@@ -35,8 +35,8 @@ export function Shell({ children }) {
   }
   return (
     <div className="min-h-svh bg-muted md:pt-20" onClick={go}>
-      <div className="relative mx-auto min-h-svh max-w-[480px] bg-background pb-28 md:max-w-4xl md:rounded-t-xl md:pb-16">{children}</div>
-      {!BARE.includes(path) && <nav aria-label="App" className="fixed bottom-3 left-1/2 z-40 flex -translate-x-1/2 gap-1 rounded-full border bg-card/95 p-1.5 shadow-lg backdrop-blur md:top-4 md:bottom-auto">
+      <div className="relative mx-auto min-h-svh max-w-[480px] bg-background pb-24 md:max-w-4xl md:rounded-t-xl md:pb-16">{children}</div>
+      {!BARE.includes(path) && <nav aria-label="App" className="fixed inset-x-0 bottom-0 z-40 flex justify-around border-t bg-card px-2 pt-1.5 pb-[max(0.375rem,env(safe-area-inset-bottom))] md:inset-x-auto md:top-4 md:bottom-auto md:left-1/2 md:-translate-x-1/2 md:gap-1 md:rounded-full md:border md:p-1.5 md:shadow-lg">
         {TABS.map(([href, label, Icon, also]) => {
           const on = also.includes(path);
           return (
@@ -73,11 +73,14 @@ export function Body({ className, children }) {
 }
 
 export function Label({ children }) {
-  return <h2 className="mt-4 text-sm font-medium text-muted-foreground">{children}</h2>;
+  return <h2 className="font-sans mt-4 text-sm font-medium text-muted-foreground">{children}</h2>;
 }
 
-export function Person({ name, className }) {
-  return <Avatar className={cn('size-12', className)}><AvatarFallback className="bg-accent font-medium text-accent-foreground">{initials(name)}</AvatarFallback></Avatar>;
+// live adds the green dot: this listener is free right now
+export function Person({ name, className, live }) {
+  const avatar = <Avatar className={cn('size-12', className)}><AvatarFallback className="bg-accent font-medium text-accent-foreground">{initials(name)}</AvatarFallback></Avatar>;
+  if (!live) return avatar;
+  return <span className="relative shrink-0">{avatar}<span role="img" aria-label="Free now" className="absolute right-0.5 bottom-0.5 size-3.5 rounded-full bg-success ring-2 ring-background" /></span>;
 }
 
 export function Loading() {
@@ -108,7 +111,7 @@ export function Rows({ items }) {
     <Card className="py-1"><ul className="divide-y">
       {items.map(({ id, icon: Icon, title, sub, href, onClick, trail }, i) => {
         const inner = <>
-          {Icon && <Icon className="size-5 shrink-0 text-primary" strokeWidth={1.75} />}
+          {Icon && <Icon className="size-5 shrink-0 text-muted-foreground" strokeWidth={1.75} />}
           <span className="min-w-0 flex-1 text-left"><span className="block font-medium">{title}</span>{sub && <span className="block text-sm text-muted-foreground">{sub}</span>}</span>
           {trail ?? <ChevronRight className="size-4 shrink-0 text-muted-foreground" />}
         </>;

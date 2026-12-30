@@ -46,7 +46,7 @@ export default function Sessions() {
       <Body>
         <SessionGate sessions={sessions}>
           <Segmented value={past} onChange={setPast} options={[[false, 'Upcoming', upcoming.length], [true, 'Past', older.length]]} />
-          {!items.length ? (past ? <Empty icon={History} text="No past calls yet" /> : <Empty icon={CalendarDays} text="Nothing booked yet" label="Start a conversation" href="/book" />) : (
+          {!items.length ? (past ? <Empty icon={History} text="No past calls yet" /> : <Empty icon={CalendarDays} text="Nothing booked yet" label="Start a conversation" href="/schedule" />) : (
             <Rows items={items.map(s => ({
               id: s.id, title: s.who, sub: `${day(s.at)} · ${timeRange(s.at, s.end)}`, onClick: () => setOpenId(s.id),
               trail: s.status === 'cancelled' ? <Badge variant="secondary" className="bg-muted text-muted-foreground">Cancelled</Badge> : undefined,
@@ -72,7 +72,7 @@ export default function Sessions() {
                 <a href={`/call?id=${encodeURIComponent(c.id)}${sessions.sample ? '&sample=1' : ''}`} className={buttonVariants()}>{canJoin(c) ? 'Join' : 'Get ready'}</a>
                 {c.canCancel && <Button variant="destructive" onClick={cancel}>{arm ? 'Tap again to cancel' : 'Cancel session'}</Button>}
               </> : <>
-                <a href="/book" className={buttonVariants()}>Book again</a>
+                <a href="/schedule" className={buttonVariants()}>Book again</a>
                 {c.status === 'done' && <a href={`/after?id=${encodeURIComponent(c.id)}`} className={buttonVariants({ variant: 'outline' })}>How did it feel?</a>}
               </>}
             </div>

@@ -1,14 +1,12 @@
 'use client';
 // Who can hear you soonest, narrowed by topic and language
 import { useEffect, useState } from 'react';
-import { Clock, Heart, LifeBuoy, Users } from 'lucide-react';
+import { Heart, LifeBuoy, Users } from 'lucide-react';
 import { toast } from 'sonner';
 import { Chip, LanguageSelect } from '@/components/app/parts';
-import { buttonVariants } from '@/components/ui/button';
 import { ConfirmSheet, ListenerCard } from '@/components/app/listener-card';
 import { Body, Empty, Header, Loading } from '@/components/app/ui';
 import { NOW_MINUTES, inWords, minutesUntil, useListeners } from '@/lib/use';
-import { cn } from '@/lib/utils';
 
 export default function Listeners() {
   const { list, error } = useListeners();
@@ -49,15 +47,12 @@ export default function Listeners() {
 
   return (
     <>
-      <Header bell back="/app" title="Available listeners" sub={now.length ? 'These listeners can hear you right now' : 'Here is who can hear you soonest'} />
+      <Header bell back="/app" title="Listeners" sub={now.length ? 'These listeners can hear you right now' : 'Here is who can hear you soonest'} />
       <Body className="md:max-w-3xl">
-        <div className="flex gap-2">
+        <div role="group" aria-label="Filters" className="no-scrollbar -mx-5 flex gap-2 overflow-x-auto px-5 py-1">
           {unique('langs').length > 1 && (
-            <LanguageSelect languages={unique('langs').sort()} value={lang} onChange={setLang} />
+            <div className="shrink-0"><LanguageSelect languages={unique('langs').sort()} value={lang} onChange={setLang} /></div>
           )}
-          <a href="/schedule" className={cn(buttonVariants({ variant: 'outline' }), 'ml-auto')}><Clock className="size-4" />Pick a time</a>
-        </div>
-        <div role="group" aria-label="What is it about?" className="flex flex-wrap gap-2">
           <Chip on={savedOnly} onClick={() => setSavedOnly(!savedOnly)} icon={Heart}>Saved</Chip>
           {unique('topics').map(t => <Chip key={t} on={topics.includes(t)} onClick={() => setTopics(topics.includes(t) ? topics.filter(x => x !== t) : [...topics, t])}>{t}</Chip>)}
         </div>

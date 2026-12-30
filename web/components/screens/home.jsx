@@ -27,13 +27,14 @@ export default function Home() {
   const next = sessions.list.filter(s => s.status === 'upcoming').sort((a, b) => a.at - b.at)[0];
 
   return (
-    <div className="flex min-h-[calc(100svh-7rem)] flex-col px-4 pt-5 pb-6 md:rounded-t-xl">
+    <div className="flex min-h-[calc(100svh-6rem)] flex-col px-4 pt-5 pb-6 md:rounded-t-xl">
       <div className="flex justify-end gap-2">
         <a href="/notifications" aria-label="Notifications" className={round}><Bell className="size-5" strokeWidth={1.75} /></a>
         <a href="/me" aria-label="Me" className={round}><CircleUser className="size-5" strokeWidth={1.75} /></a>
       </div>
 
-      <header className="flex flex-1 flex-col items-center justify-center py-12 text-center">
+      <header className="relative isolate flex flex-1 flex-col items-center justify-center py-12 text-center">
+        <span aria-hidden="true" className="breathe-circle absolute top-1/2 left-1/2 -z-10 size-80 -translate-1/2 rounded-full bg-primary/[0.07]" />
         <p className="text-lg">{greet}{name && <>, <b>{name}</b></>}</p>
         <h1 className="mt-3 max-w-[11ch] font-heading text-4xl leading-tight font-semibold text-balance">Got a lot on your mind?</h1>
         <a href="/listeners" className={buttonVariants({ size: 'lg', className: 'mt-6' })}>Talk now</a>
@@ -41,7 +42,7 @@ export default function Home() {
       </header>
 
       <section aria-labelledby="upcoming" className="mx-auto w-full max-w-md">
-        <h2 id="upcoming" className="mb-3 text-center text-base text-muted-foreground">Your upcoming sessions</h2>
+        <h2 id="upcoming" className="font-sans mb-3 text-center text-base text-muted-foreground">Your upcoming sessions</h2>
         {sessions.status === 'loading' ? <Loading /> : !next ? (
           <Card><CardContent className="text-center text-muted-foreground">Nothing booked yet</CardContent></Card>
         ) : (

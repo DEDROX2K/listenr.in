@@ -1,16 +1,16 @@
 'use client';
 // The front page for visitors
 import { useEffect, useState } from 'react';
-import { CalendarCheck, Ear, Handshake, Smile, Users, Wind } from 'lucide-react';
+import { CalendarCheck, Smile, Users, Wind } from 'lucide-react';
 import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from '@/components/ui/accordion';
 import { buttonVariants } from '@/components/ui/button';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
 import { isSignedIn } from '@/lib/wix';
 
 const STEPS = [
-  [CalendarCheck, 'Pick a time', 'Choose a slot from the calendar that feels right. Tonight, or next week.'],
-  [Handshake, 'Choose your listener', 'See who is free, or take whoever is free soonest.'],
-  [Ear, 'Feel heard', 'Join a private call and let some of the weight off your shoulders.'],
+  ['Pick a time', 'Choose a slot from the calendar that feels right. Tonight, or next week.'],
+  ['Choose your listener', 'See who is free, or take whoever is free soonest.'],
+  ['Feel heard', 'Join a private call and let some of the weight off your shoulders.'],
 ];
 const FEATURES = [
   [Users, 'See who is free', 'Listeners and their open times, in one list.'],
@@ -69,7 +69,16 @@ export default function Site() {
         </div>
       </header>
 
-      <section id="how"><Tiles items={STEPS} className="md:grid-cols-3" /></section>
+      <section id="how">
+        <ol className="mx-auto flex max-w-md flex-col gap-6">
+          {STEPS.map(([title, text], i) => (
+            <li key={title} className="flex gap-4">
+              <span aria-hidden="true" className="w-5 shrink-0 font-heading text-2xl text-muted-foreground">{i + 1}</span>
+              <div><p className="font-medium">{title}</p><p className="text-muted-foreground">{text}</p></div>
+            </li>
+          ))}
+        </ol>
+      </section>
 
       <section className="flex flex-col gap-4"><H2>Made for the phone in your hand</H2><Tiles items={FEATURES} className="sm:grid-cols-2" /></section>
 

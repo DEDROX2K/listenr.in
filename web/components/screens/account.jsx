@@ -44,7 +44,7 @@ export function SignIn() {
 export function PaymentFailed() {
   return (
     <Notice icon={CircleAlert} title="That payment didn’t go through" text="Your time isn’t booked yet. You can try again">
-      <a href="/book" className={buttonVariants({ size: 'lg', className: 'w-full' })}>Try again</a>
+      <a href="/schedule" className={buttonVariants({ size: 'lg', className: 'w-full' })}>Try again</a>
       <a href="/contact" className="text-sm underline">Contact us</a>
     </Notice>
   );

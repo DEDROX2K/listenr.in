@@ -13,7 +13,7 @@ import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
 import { Textarea } from '@/components/ui/textarea';
 import { ConfirmSheet, ListenerCard } from '@/components/app/listener-card';
-import { Chip, DayStrip, FeelPicker, LanguageSelect, ListenerPicker, Segmented, Ticket, UpNext } from '@/components/app/parts';
+import { Chip, DayStrip, FeelPicker, LanguageSelect, Segmented, Ticket, UpNext } from '@/components/app/parts';
 import { TimeDial } from '@/components/app/time-dial';
 import { Empty, Header, Loading, Person, Rows } from '@/components/app/ui';
 import { Breathe } from './home';
@@ -34,7 +34,6 @@ export default function Design() {
   const [date, setDate] = useState(new Date());
   const [lang, setLang] = useState('');
   const [pick, setPick] = useState(null);
-  const [who, setWho] = useState('sample-one');
   const [tab, setTab] = useState('up');
   const [day, setDay] = useState(0);
   const [time, setTime] = useState(17);
@@ -62,8 +61,6 @@ export default function Design() {
           <ListenerCard l={people[1]} status="No times yet" onBook={setPick} />
           <Name>Confirm panel</Name>
           <Button variant="outline" onClick={() => setPick({ l: people[0], slot: slot() })}>Open the confirm panel</Button>
-          <Name>Choosing a listener</Name>
-          <ListenerPicker listeners={people} value={who} onChange={setWho} />
           <Name>Initials</Name>
           <div className="flex items-center gap-3"><Person name="Annanya Nair" className="size-10" /><Person name="Annanya Nair" /><Person name="Annanya Nair" className="size-16 text-lg" /></div>
         </Section>

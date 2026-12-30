@@ -68,7 +68,7 @@ export function Call() {
       <Header back="/sessions" title="Before your call" sub="Take a moment for yourself" />
       <Body>
         <SessionGate sessions={sessions}>
-          {!s ? <Empty icon={CalendarDays} text="No call coming up" label="Book a session" href="/book" /> : <>
+          {!s ? <Empty icon={CalendarDays} text="No call coming up" label="Book a session" href="/schedule" /> : <>
             <Card><CardContent className="flex flex-col items-center gap-1 text-center">
               <Person name={s.who} className="size-16 text-lg" />
               <p className="mt-2 font-heading text-xl">{s.who}</p>
@@ -102,9 +102,9 @@ export function After() {
       <Header back="/app" title="Thank you for sharing" sub="It took courage to talk. Be gentle with yourself" />
       <Body>
         <SessionGate sessions={sessions}>
-          {!s ? <Empty icon={Smile} text="Nothing to look back on yet" label="Book a session" href="/book" /> : <>
+          {!s ? <Empty icon={Smile} text="Nothing to look back on yet" label="Book a session" href="/schedule" /> : <>
             <FeelPicker value={feel} onChange={choose} />
-            <a href="/book" className={buttonVariants({ size: 'lg' })}>Book another session</a>
+            <a href="/schedule" className={buttonVariants({ size: 'lg' })}>Book another session</a>
             <Accordion className="rounded-xl border bg-card px-5">
               <AccordionItem value="words">
                 <AccordionTrigger>Leave a few words for {s.who.split(' ')[0]}</AccordionTrigger>
@@ -138,7 +138,7 @@ export function Notifications() {
       <Header back="/app" title="Notifications" sub="What’s happening with your sessions" />
       <Body>
         <SessionGate sessions={sessions}>
-          {!sessions.list.length ? <Empty icon={Bell} text="Nothing yet" label="Book a session" href="/book" /> : (
+          {!sessions.list.length ? <Empty icon={Bell} text="Nothing yet" label="Book a session" href="/schedule" /> : (
             <Rows items={[...sessions.list].sort(newest).slice(0, 20).map(s => { const [icon, title, href] = KINDS[s.status]; return { id: s.id, icon, title: title(s), sub: `${day(s.at)} · ${timeRange(s.at, s.end)}`, href: href(s) }; })} />
           )}
         </SessionGate>
@@ -155,7 +155,7 @@ export function Receipts() {
       <Header back="/me" title="Receipts" sub="Your booked sessions" />
       <Body>
         <SessionGate sessions={sessions}>
-          {!paid.length ? <Empty icon={Receipt} text="No sessions yet" label="Book a session" href="/book" /> : <>
+          {!paid.length ? <Empty icon={Receipt} text="No sessions yet" label="Book a session" href="/schedule" /> : <>
             <Rows items={paid.map(s => ({ id: s.id, icon: Receipt, title: s.who, sub: `${day(s.at)} · ${timeRange(s.at, s.end)}`, href: `/sessions?open=${encodeURIComponent(s.id)}` }))} />
             <p className="text-center text-sm text-muted-foreground">Payment receipts are sent to your email. Missing one? <a className="underline" href="/contact">Ask us</a></p>
           </>}

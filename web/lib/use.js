@@ -3,7 +3,7 @@
 import { useCallback, useEffect, useState } from 'react';
 import { load, mySessions, unesc } from './data';
 import { isSignedIn } from './wix';
-import { hasDemo } from './demo';
+import { demoBookings, hasDemo } from './demo';
 import { sampleProfile } from './profiles';
 
 export const NOW_MINUTES = 30; // a slot starting within this counts as available now
@@ -27,7 +27,12 @@ export function useListeners() {
   useEffect(() => {
     load().then(found => {
       // Profile details are made up until there is somewhere to keep them (lib/profiles)
-      const list = found.map((l, i) => ({ ...l, bio: unesc(l.bio), ...sampleProfile(i) }));
+      // A demo booking isn't known to Wix, so take its time off here
+      const taken = demoBookings().filter(b => !b.cancelled);
+      const list = found.map((l, i) => {
+        const slots = l.slots.filter(s => !taken.some(b => b.who === l.rawName && s.start < new Date(b.end) && s.end > new Date(b.start)));
+        return { ...l, slots, free: slots[0]?.start || null, bio: unesc(l.bio), ...sampleProfile(i) };
+      });
       // ?sample=1 makes the first two listeners free in a few minutes, for design review
       if (new URLSearchParams(location.search).has('sample')) list.slice(0, 2).forEach((l, i) => {
         const start = new Date(Math.ceil(Date.now() / 300000) * 300000 + i * 300000);

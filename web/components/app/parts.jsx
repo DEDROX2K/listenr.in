@@ -1,5 +1,6 @@
 'use client';
 // Listenr's own parts, built from shadcn. Change one here and every screen that uses it changes
+import { useEffect, useRef } from 'react';
 import { CalendarDays, Clock, Pencil, Phone } from 'lucide-react';
 import { Badge } from '@/components/ui/badge';
 import { buttonVariants } from '@/components/ui/button';
@@ -41,26 +42,22 @@ export function Segmented({ options, value, onChange }) {
 
 // onChange gets the day's place in the list. Tapping the chosen one again keeps it
 export function DayStrip({ days, value, disabled, onChange }) {
+  const box = useRef(null);
+  // Keep the chosen day in view, such as one picked from the calendar
+  useEffect(() => {
+    const strip = box.current.firstElementChild, on = strip.querySelector('[aria-pressed=true]');
+    if (on) strip.scrollLeft += on.getBoundingClientRect().left - strip.getBoundingClientRect().left - (strip.clientWidth - on.clientWidth) / 2;
+  }, [value.getTime()]);
   return (
-    <ToggleGroup aria-label="Day" variant="outline" value={[days.findIndex(d => d.getTime() === value.getTime())]} onValueChange={v => v.length && onChange(v[0])} className="w-full overflow-x-auto py-1">
+    <div ref={box} className="min-w-0 flex-1">
+    <ToggleGroup aria-label="Day" variant="outline" value={[days.findIndex(d => d.getTime() === value.getTime())]} onValueChange={v => v.length && onChange(v[0])} className="no-scrollbar w-full overflow-x-auto py-1">
       {days.map((d, i) => (
         <ToggleGroupItem key={+d} value={i} aria-label={d.toDateString()} disabled={disabled(d)} className="h-auto w-14 flex-col gap-0 py-2 text-xs aria-pressed:bg-primary aria-pressed:text-primary-foreground">
           {d.toLocaleDateString('en-IN', { weekday: 'short' })}<b className="text-lg font-medium">{d.getDate()}</b>
         </ToggleGroupItem>
       ))}
     </ToggleGroup>
-  );
-}
-
-export function ListenerPicker({ listeners, value, onChange }) {
-  return (
-    <ToggleGroup aria-label="Listener" variant="outline" value={[value]} onValueChange={v => v.length && onChange(v[0])} className="w-full overflow-x-auto">
-      {listeners.map(x => (
-        <ToggleGroupItem key={x.id} value={x.id} className="h-auto w-20 flex-col py-3 aria-pressed:border-primary">
-          <Person name={x.rawName} className="size-10" />{x.rawName.split(' ')[0]}
-        </ToggleGroupItem>
-      ))}
-    </ToggleGroup>
+    </div>
   );
 }
 

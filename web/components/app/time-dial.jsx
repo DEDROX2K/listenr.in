@@ -55,7 +55,7 @@ export function TimeDial({ starts, value, length, onChange, label }) {
       {w > 0 && <>
         <svg aria-hidden="true" className="absolute inset-0 size-full fill-none" strokeLinecap="round">
           <path d={path(-20, w + 20)} className="stroke-border" strokeWidth="6" />
-          {starts.map(s => <path key={s} d={path(x(s), x(s + 0.5))} className="stroke-primary/40" strokeWidth="6" />)}
+          {starts.map(s => <path key={s} d={path(x(s), x(s + 0.5))} className="stroke-success/60" strokeWidth="6" />)}
           {starts.includes(value) && <path d={path(cx, x(pos + length))} className="stroke-primary" strokeWidth="8" />}
           <circle cx={cx} cy={BASE} r="13" className="fill-card stroke-primary" strokeWidth="5" />
         </svg>
