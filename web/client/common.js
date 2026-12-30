@@ -2,6 +2,7 @@
 import { mySessions } from '../lib/data';
 import { isSignedIn, signIn } from '../lib/wix';
 import back from './back';
+import { hasDemo } from '../lib/demo';
 
 // ?sample=1 fills a screen with made-up sessions, for design review
 export const isSample = () => new URLSearchParams(location.search).has('sample');
@@ -29,7 +30,7 @@ export function askSignIn() {
 export async function sessions() {
   back();
   if (isSample()) return samples();
-  if (!(await isSignedIn())) { askSignIn(); return null; }
+  if (!(await isSignedIn()) && !hasDemo()) { askSignIn(); return null; }
   return mySessions();
 }
 

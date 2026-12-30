@@ -1,7 +1,7 @@
 // Shared app shell, ported from docs/listenr-app.js
 export default function init() {
 /* Listenr app shell: damped scroll, glass tab bar, toast, reveals.
-   Each page sets <body data-tab="home|bookings|listeners|profile">. */
+   Each page sets <body data-tab="home|bookings|schedule|listeners">. */
 (() => {
   const reduceMotion = matchMedia('(prefers-reduced-motion: reduce)').matches;
 
@@ -21,10 +21,10 @@ export default function init() {
 
   // Tabs. Screens not built yet show a toast instead of navigating.
   const TABS = [
-    { id: 'home', label: 'Home', icon: 'house', href: '/' },
+    { id: 'home', label: 'Home', icon: 'house', href: '/app' },
     { id: 'bookings', label: 'Bookings', icon: 'calendar-check', href: '/sessions', badge: true },
+    { id: 'schedule', label: 'Pick a time', icon: 'clock', href: '/schedule' },
     { id: 'listeners', label: 'Listeners', icon: 'users-three', href: '/listeners' },
-    { id: 'profile', label: 'Me', icon: 'user-circle', href: '/me' },
   ];
 
   const toastEl = document.createElement('div');

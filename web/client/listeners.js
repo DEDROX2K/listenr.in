@@ -1,160 +1,62 @@
-// Behaviour for the listeners screen, ported from docs/LISTENR-listeners.html
-import { LISTENERS, initials } from '../lib/data';
+// Talk now: who can hear you soonest, narrowed by topic and language
+import { LISTENERS } from '../lib/data';
+import back from './back';
+import { isSample } from './common';
+import { NOW_MINUTES, addProfiles, cardHTML, initCards, inWords, minutesUntil } from './cards';
 
 export default function init() {
-  const { toast, reduceMotion, afterAnim } = window.Listenr;
-  const DAYS = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'];
-  const first = n => n.split(' ')[0];
-  const now = new Date();
-
-  /* ---------- Data (made up for the prototype) ---------- */
-  const L = LISTENERS;
-
-  let favs = new Set();
-  try { favs = new Set(JSON.parse(localStorage.getItem('listenr-favs') || '[]')); } catch {}
-  const saveFavs = () => { try { localStorage.setItem('listenr-favs', JSON.stringify([...favs])); } catch {} };
-
-  const fmtT = d => `${d.getHours() % 12 || 12}:${String(d.getMinutes()).padStart(2, '0')} ${d.getHours() < 12 ? 'am' : 'pm'}`;
-  function freeLabel(d) {
-    if (!d) return 'No times yet';
-    const day = new Date(d); day.setHours(0, 0, 0, 0);
-    const today = new Date(now); today.setHours(0, 0, 0, 0);
-    const diff = Math.round((day - today) / 864e5);
-    return `${diff === 0 ? 'Today' : diff === 1 ? 'Tomorrow' : DAYS[d.getDay()]} ${fmtT(d)}`;
-  }
-  const isToday = d => d?.toDateString() === now.toDateString();
-
-  /* ---------- Filters, sort, list ---------- */
-  const filters = { today: false, online: false, fav: false, topic: null, q: '' };
-  const SORTS = [
-    ['Soonest free', (a, b) => (a.free?.getTime() ?? Infinity) - (b.free?.getTime() ?? Infinity)],
-    ['Name', (a, b) => a.name.localeCompare(b.name)],
-  ];
-  let sortI = 0;
-
-  function matches(l) {
-    if (filters.today && !isToday(l.free)) return false;
-    if (filters.fav && !favs.has(l.id)) return false;
-    if (filters.topic && !l.topics.includes(filters.topic)) return false;
-    const q = filters.q.trim().toLowerCase();
-    if (q && ![l.name, l.tagline, ...l.langs, ...l.topics].some(s => s.toLowerCase().includes(q))) return false;
-    return true;
-  }
-
-  function favBtn(l, cls = '') {
-    return `<button class="fav ${cls}" data-fav="${l.id}" aria-pressed="${favs.has(l.id)}" aria-label="Save ${l.name}"><i class="ph ph-heart"></i><i class="ph-fill ph-heart"></i></button>`;
-  }
-  function rowHTML(l) {
-    return `<li class="lrow">
-      <button class="lmain" data-open="${l.id}">
-        <span class="av-wrap"><span class="avatar">${initials(l.name)}</span></span>
-        <span>
-          <span class="lname">${l.name}</span>
-          <span class="ltag" style="display:block">${l.tagline}</span>
-          <span class="lmeta"><span class="free ${isToday(l.free) ? 'today' : ''}"><i class="ph ph-clock"></i>${freeLabel(l.free)}</span><span>${l.langs[0] ? `<i class="ph ph-globe-simple"></i>${l.langs[0]}` : ''}</span>
-        </span>
-      </button>
-      ${favBtn(l)}
-    </li>`;
-  }
-
-  const list = document.getElementById('list');
-  function paintList(animate) {
-    const shown = L.filter(matches).sort(SORTS[sortI][1]);
-    const build = () => {
-      list.innerHTML = shown.length ? shown.map(rowHTML).join('')
-        : `<li class="empty"><i class="ph ph-magnifying-glass"></i><p>No one matches that yet.</p><button class="pill" id="reset"><i class="ph ph-arrow-counter-clockwise"></i>Clear filters</button></li>`;
-      document.getElementById('count').textContent = `${shown.length} listener${shown.length === 1 ? '' : 's'}`;
-    };
-    if (!animate || reduceMotion) { build(); return; }
-    const out = list.animate({ opacity: [1, 0], filter: ['blur(0)', 'blur(4px)'] }, { duration: 180, easing: 'cubic-bezier(.45, 0, .2, 1)', fill: 'forwards' });
-    afterAnim(out, 180, () => {
-      build(); out.cancel();
-      list.animate({ opacity: [0, 1], transform: ['translateY(10px)', 'none'], filter: ['blur(4px)', 'blur(0)'] }, { duration: 800, easing: 'cubic-bezier(.16, 1, .3, 1)' });
-    });
-  }
-
-  function paintFavs() {
-    const el = document.getElementById('favs');
-    const saved = L.filter(l => favs.has(l.id));
-    el.innerHTML = saved.length ? `<p class="label">Saved</p><div class="favs-row">${saved.map(l =>
-      `<button data-open="${l.id}"><span class="avatar">${initials(l.name)}</span>${first(l.name)}</button>`).join('')}</div>` : '';
-  }
-
-  function toggleFav(id, btn) {
-    const l = L.find(x => x.id === id);
-    const on = !favs.has(id);
-    on ? favs.add(id) : favs.delete(id);
-    saveFavs();
-    document.querySelectorAll(`[data-fav="${id}"]`).forEach(b => b.setAttribute('aria-pressed', on));
-    btn.classList.remove('pop'); btn.offsetWidth; btn.classList.add('pop');
-    toast(on ? `${first(l.name)} saved` : `Removed ${first(l.name)}`, 'heart');
-    paintFavs();
-    if (filters.fav) paintList(true);
-  }
-
-  // Chips
-  document.getElementById('chips').addEventListener('click', e => {
-    const c = e.target.closest('.pill');
-    if (!c) return;
-    if (c.dataset.f) {
-      filters[c.dataset.f] = !filters[c.dataset.f];
-      c.setAttribute('aria-pressed', filters[c.dataset.f]);
-    } else {
-      const t = c.dataset.t;
-      filters.topic = filters.topic === t ? null : t;
-      document.querySelectorAll('[data-t]').forEach(x => x.setAttribute('aria-pressed', x.dataset.t === filters.topic));
-    }
-    paintList(true);
-  });
-  // Search
-  const q = document.getElementById('q');
-  const box = document.getElementById('searchBox');
-  let qTimer;
-  q.addEventListener('input', () => {
-    box.classList.toggle('has', !!q.value);
-    clearTimeout(qTimer);
-    qTimer = setTimeout(() => { filters.q = q.value; paintList(true); }, 160);
-  });
-  document.getElementById('clearQ').addEventListener('click', e => { e.preventDefault(); q.value = ''; box.classList.remove('has'); filters.q = ''; paintList(true); });
-  // Sort
-  document.getElementById('sort').addEventListener('click', () => {
-    sortI = (sortI + 1) % SORTS.length;
-    document.getElementById('sortLabel').textContent = SORTS[sortI][0];
-    paintList(true);
-  });
-
-  // One click handler for opening profiles, favourites and reset
-  document.addEventListener('click', e => {
-    const fav = e.target.closest('[data-fav]');
-    if (fav) { toggleFav(fav.dataset.fav, fav); return; }
-    const open = e.target.closest('[data-open]');
-    if (open) { location.assign(`/listener?id=${open.dataset.open}`); return; }
-    if (e.target.closest('#reset')) {
-      Object.assign(filters, { today: false, online: false, fav: false, topic: null, q: '' });
-      q.value = ''; box.classList.remove('has');
-      document.querySelectorAll('#chips .pill').forEach(c => c.setAttribute('aria-pressed', 'false'));
-      paintList(true);
-    }
-  });
-
-  /* ---------- Boot ---------- */
-  const appbar = document.getElementById('appbar');
-  new IntersectionObserver(([e]) => appbar.classList.toggle('scrolled', !e.isIntersecting), { rootMargin: '-120px 0px 0px 0px' })
-    .observe(document.getElementById('band'));
-  document.getElementById('bell').addEventListener('click', () => location.assign('/notifications'));
-  document.getElementById('summary').textContent = `${L.length} listeners`;
-  document.querySelectorAll('[data-t]').forEach(c => { c.hidden = !L.some(l => l.topics.includes(c.dataset.t)); });
-  paintFavs();
-  // A topic chosen on Home arrives as ?topic=
-  const topic = new URLSearchParams(location.search).get("topic");
-  if (topic && document.querySelector(`[data-t="${topic}"]`)) {
-    filters.topic = topic;
-    document.querySelectorAll("[data-t]").forEach(x => x.setAttribute("aria-pressed", x.dataset.t === topic));
-  }
-  paintList(false);
+  back();
+  const params = new URLSearchParams(location.search);
   // Older links opened a sheet here
-  const deep = new URLSearchParams(location.search).get('open');
-  if (deep) location.replace(`/listener?id=${encodeURIComponent(deep)}`);
+  if (params.get('open')) return location.replace(`/listener?id=${encodeURIComponent(params.get('open'))}`);
 
+  // ?sample=1 makes the first two listeners free in a few minutes, for design review
+  if (isSample()) LISTENERS.slice(0, 2).forEach((l, i) => {
+    const start = new Date(Math.ceil(Date.now() / 300000) * 300000 + i * 300000);
+    l.slots.unshift({ start, end: new Date(start.getTime() + 45 * 60000) });
+    l.free = start;
+  });
+
+  addProfiles(LISTENERS);
+  const picked = new Set([params.get('topic')].filter(Boolean));
+  let lang = '';
+  const unique = key => [...new Set(LISTENERS.flatMap(l => l[key]))];
+
+  const topics = document.getElementById('topics');
+  topics.innerHTML = unique('topics').map(t => `<button class="pill" aria-pressed="${picked.has(t)}" data-topic="${t}">${t}</button>`).join('');
+  const select = document.getElementById('lang');
+  unique('langs').sort().forEach(x => select.add(new Option(x, x)));
+  select.closest('.lang').hidden = select.options.length < 2;
+
+  const soon = l => l.free && minutesUntil(l.free) <= NOW_MINUTES;
+  const card = l => cardHTML(l,
+    soon(l) ? 'Available' : l.free ? `Next free in <b>${inWords(l.free)}</b>` : 'No times yet',
+    l.slots[0], soon(l));
+
+  function paint() {
+    const shown = LISTENERS
+      .filter(l => (!picked.size || l.topics.some(t => picked.has(t))) && (!lang || l.langs.includes(lang)))
+      .sort((a, b) => (a.free?.getTime() ?? Infinity) - (b.free?.getTime() ?? Infinity));
+    const now = shown.filter(soon), later = shown.filter(l => !soon(l));
+    document.getElementById('summary').textContent = now.length ? 'These listeners can hear you right now.' : 'Here is who can hear you soonest.';
+    document.getElementById('list').innerHTML = !shown.length
+      ? '<p class="none">No one matches that. Try fewer topics.</p>'
+      : now.map(card).join('')
+        + (later.length ? `<h2 class="group">${now.length ? 'Free later' : 'No one is free this minute'}</h2>` : '')
+        + later.map(card).join('');
+  }
+
+  topics.addEventListener('click', e => {
+    const b = e.target.closest('[data-topic]');
+    if (!b) return;
+    const t = b.dataset.topic;
+    picked.has(t) ? picked.delete(t) : picked.add(t);
+    b.setAttribute('aria-pressed', picked.has(t));
+    paint();
+  });
+  select.addEventListener('change', () => { lang = select.value; paint(); });
+
+  initCards(LISTENERS);
+  paint();
+  setInterval(paint, 60000);
 }

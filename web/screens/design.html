@@ -1,0 +1,75 @@
+<main class="ds">
+  <header class="ds-head"><span class="logo-mark"></span><div><h1>Listenr design components</h1><p>Every piece the screens are made of. Phones first.</p></div></header>
+  <nav class="ds-nav"><a href="#colour">Colour</a><a href="#type">Type</a><a href="#buttons">Buttons</a><a href="#chips">Chips and tags</a><a href="#cards">Cards and lists</a><a href="#forms">Forms</a><a href="#nav">Navigation</a><a href="#feedback">Feedback</a><a href="#shape">Shape and motion</a></nav>
+  <section class="ds-sec" id="colour">
+    <h2>Colour</h2>
+    <p class="ds-note">Names are the ones used in the code (web/styles/app.css).</p>
+    <ul class="ds-swatches"><li><i style="background:var(--sea)"></i><b>--sea</b><small>#4f8560</small><small>Primary buttons, links</small></li><li><i style="background:var(--sea-deep)"></i><b>--sea-deep</b><small>#3b6b4a</small><small>Green text and icons</small></li><li><i style="background:var(--sea-soft)"></i><b>--sea-soft</b><small>#dfe9dc</small><small>Soft green</small></li><li><i style="background:var(--sea-mist)"></i><b>--sea-mist</b><small>#e9f1e7</small><small>Quiet buttons, wells</small></li><li><i style="background:var(--sky)"></i><b>--sky</b><small>#a9c4e6</small><small>Header skies</small></li><li><i style="background:var(--pink)"></i><b>--pink</b><small>#c4b6e3</small><small>Lavender accent</small></li><li><i style="background:var(--pink-deep)"></i><b>--pink-deep</b><small>#8b77bd</small><small>Icons, labels</small></li><li><i style="background:var(--pink-soft)"></i><b>--pink-soft</b><small>#ede7f7</small><small>Tags, help boxes</small></li><li><i style="background:var(--ink)"></i><b>--ink</b><small>#253038</small><small>Text</small></li><li><i style="background:var(--ink-soft)"></i><b>--ink-soft</b><small>#66707a</small><small>Secondary text</small></li><li><i style="background:var(--line)"></i><b>--line</b><small>#e7e2da</small><small>Borders</small></li><li><i style="background:var(--cream)"></i><b>--cream</b><small>#fbf6f0</small><small>Screen background</small></li><li><i style="background:var(--page)"></i><b>--page</b><small>#f3eee7</small><small>Behind the screen</small></li></ul>
+  </section>
+  <section class="ds-sec" id="type">
+    <h2>Type</h2>
+    <p class="ds-note">Lora for headings, Atkinson Hyperlegible for everything you read or press.</p>
+    <div class="ds-box">
+      <p class="serif" style="font-size:46px;line-height:1.05">Someone to listen.</p><small>Hero · Lora 46</small>
+      <p class="serif" style="font-size:30px;font-weight:600">Screen title</p><small>Lora 30, semibold</small>
+      <p class="serif" style="font-size:22px;font-weight:600">Section heading</p><small>Lora 22</small>
+      <p style="font-size:15px">Body text. You talk, a listener listens, without judging or rushing you.</p><small>Atkinson 15</small>
+      <p style="font-size:13px;color:var(--ink-soft)">Secondary text</p><small>Atkinson 13</small>
+      <p class="label">Small label</p><small>Atkinson 12, capitals</small>
+    </div>
+  </section>
+  <section class="ds-sec" id="buttons">
+    <h2>Buttons</h2>
+    <p class="ds-note">One main button on each screen. All are fully rounded and at least 40px tall.</p>
+    <div class="ds-box ds-narrow">
+      <a class="btn">Main action</a><a class="btn quiet">Quiet action</a><a class="btn danger">Remove or cancel</a>
+    </div>
+    <div class="ds-row"><a class="pill on-color ds-pill">Pill</a><a class="pill ds-pill ds-mist">Quiet pill</a><button class="notice-link">Text link</button></div>
+    <div class="ds-row ds-sky"><a class="btn" style="max-width:270px">Talk now</a></div>
+  </section>
+  <section class="ds-sec" id="chips">
+    <h2>Chips and tags</h2>
+    <p class="ds-note">Chips are choices you can press. Tags only tell you something.</p>
+    <div class="ds-row chips"><label><input type="radio" name="c" checked><span>Selected</span></label><label><input type="radio" name="c"><span>Not selected</span></label><label><input type="radio" name="c"><span>Another</span></label></div>
+    <div class="ds-row"><span class="tag pink"><span class="live"></span>in 2d</span><span class="avatar ds-av">AN</span><span class="avatar big ds-av">AN</span></div>
+  </section>
+  <section class="ds-sec" id="cards">
+    <h2>Cards and lists</h2>
+    <p class="ds-note">White cards on the cream background, with a hairline border.</p>
+    <div class="ds-grid">
+      <article class="lcard">
+        <div class="lc-head"><span class="avatar lc-av">AN</span><div class="lc-name"><span><b>Listener name</b><small>English · Hindi</small></span><a class="lc-profile">View profile</a></div></div>
+        <div class="lc-voice"><button class="lc-play"><i class="ph-fill ph-play"></i></button><span class="lc-wave"><i style="--h:.3"></i><i style="--h:.6"></i><i style="--h:.4"></i><i style="--h:.9"></i><i style="--h:.5"></i><i style="--h:.7"></i><i style="--h:.35"></i><i style="--h:.8"></i><i style="--h:.5"></i><i style="--h:.6"></i></span></div>
+        <ul class="lc-stats"><li><b>250+</b><small>Listening hours</small></li><li><b>4.5/5</b><small>Care score</small></li><li><b>₹399</b><small>Per session</small></li></ul>
+        <div class="lc-foot"><span class="lc-when now">Available</span><button class="btn lc-book">Book now</button></div>
+      </article>
+      <div class="session"><span class="tag">In 1d 2h</span><a class="who"><span class="avatar">AN</span><span><span class="who-name">Listener name</span><span class="who-meta">Fri 20 Nov · 8:00 – 8:45 am</span></span></a><div class="acts"><a class="btn">Join session</a><a class="ib"><i class="ph ph-pencil-simple"></i></a></div></div>
+      <div class="card"><ul class="rows"><li><a><i class="ph ph-bell"></i><span><b>Row title</b><small>A line under it</small></span><i class="ph ph-caret-right"></i></a></li><li><a><i class="ph ph-receipt"></i><span><b>Another row</b><small>More detail</small></span><i class="ph ph-caret-right"></i></a></li></ul></div>
+      <div class="card faq"><details open><summary>A question <i class="ph ph-caret-down"></i></summary><p>The answer, in a sentence or two.</p></details><details><summary>Another question <i class="ph ph-caret-down"></i></summary><p>Another answer.</p></details></div>
+      <div class="card empty"><i class="ph ph-calendar-blank"></i><p>Nothing here yet</p><a class="btn">Do the first thing</a></div>
+    </div>
+  </section>
+  <section class="ds-sec" id="forms">
+    <h2>Forms</h2>
+    <p class="ds-note">Labels sit above fields. Text is 16px so phones don’t zoom in.</p>
+    <div class="card pad ds-narrow"><label class="field">Your name<input value="Asha"></label><label class="field">Message<textarea placeholder="Write here"></textarea></label><label class="check"><input type="checkbox" checked>Stay anonymous</label></div>
+    <div class="card ds-narrow ds-gap"><div class="feel"><button aria-pressed="true"><i class="ph ph-smiley-sad"></i>Heavier</button><button aria-pressed="false"><i class="ph ph-smiley-meh"></i>The same</button><button aria-pressed="false"><i class="ph ph-smiley"></i>Lighter</button><button aria-pressed="false"><i class="ph ph-smiley-wink"></i>Much lighter</button></div></div>
+  </section>
+  <section class="ds-sec" id="nav">
+    <h2>Navigation</h2>
+    <p class="ds-note">A tab bar at thumb height on phones, a top menu on computers.</p>
+    <div class="ds-row ds-sky"><nav class="tabbar glass"><a class="tab is-active"><span class="ico"><i class="ph-fill ph-house"></i></span></a><a class="tab"><span class="ico"><i class="ph ph-calendar-check"></i></span></a><a class="tab"><span class="ico"><i class="ph ph-users-three"></i></span></a><a class="tab"><span class="ico"><i class="ph ph-user-circle"></i></span></a></nav></div>
+    <header class="band ds-band"><h1>Screen header</h1><p>The sky that starts most screens.</p></header>
+  </section>
+  <section class="ds-sec" id="feedback">
+    <h2>Feedback and help</h2>
+    <p class="ds-note">Short messages appear above the tab bar. Help numbers are always in lavender or plain sight.</p>
+    <div class="ds-row"><div class="toast glass show"><i class="ph ph-heart"></i>Saved to favourites</div></div>
+    <div class="crisis"><i class="ph ph-lifebuoy"></i><span>Not an emergency service. In crisis, call <a>112</a> or Tele-MANAS <a>14416</a>.</span></div>
+  </section>
+  <section class="ds-sec" id="shape">
+    <h2>Shape, icons and motion</h2>
+    <p class="ds-note">Corners: 999px for buttons, 24–26px for cards, 18px for fields. Screen edges: 20px. Motion is slow and soft, and switches off for people who ask for less.</p>
+    <ul class="ds-icons"><li><i class="ph ph-house"></i><small>house</small></li><li><i class="ph ph-calendar-check"></i><small>calendar-check</small></li><li><i class="ph ph-users-three"></i><small>users-three</small></li><li><i class="ph ph-user-circle"></i><small>user-circle</small></li><li><i class="ph ph-bell"></i><small>bell</small></li><li><i class="ph ph-phone"></i><small>phone</small></li><li><i class="ph ph-clock"></i><small>clock</small></li><li><i class="ph ph-heart"></i><small>heart</small></li><li><i class="ph ph-ear"></i><small>ear</small></li><li><i class="ph ph-wind"></i><small>wind</small></li><li><i class="ph ph-lifebuoy"></i><small>lifebuoy</small></li><li><i class="ph ph-caret-right"></i><small>caret-right</small></li></ul>
+  </section>
+</main>

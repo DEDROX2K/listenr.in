@@ -24,6 +24,7 @@ export default async function init() {
 
   const $ = id => document.getElementById(id);
   const days = Math.round((new Date(session.at).setHours(0, 0, 0, 0) - new Date().setHours(0, 0, 0, 0)) / 864e5);
+  if (session.id.startsWith('demo-')) { const step = document.querySelector('.steps li'); step.querySelector('small').textContent = 'Nothing was booked or charged, and no email is sent.'; const t = step.querySelector('b, strong'); if (t) t.textContent = 'This was a demo'; }
   $('av').textContent = initials(session.who);
   $('who').innerHTML = session.who; // already escaped in lib/data
   $('date').textContent = session.at.toLocaleDateString('en-IN', { weekday: 'long', day: 'numeric', month: 'short' });

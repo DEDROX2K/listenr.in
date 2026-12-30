@@ -1,0 +1,62 @@
+
+/* ---------- Computer layouts ----------
+   The same screens, laid out as a website from 900px up. Phones (and the phone preview) never get this. */
+@media (min-width: 900px) {
+  body { padding-top: 88px; }
+  .app, .app.wide { max-width: 1040px; border-radius: 36px 36px 0 0; }
+
+  /* The tab bar becomes a top menu with its names showing */
+  .tabbar { top: 16px; bottom: auto; animation: none; grid-template-columns: repeat(4, auto) !important; box-shadow: 0 4px 18px rgba(40, 45, 40, .1); background: #fff; }
+  .tabbar .tab { display: flex; align-items: center; justify-content: center; gap: 8px; padding: 0 20px; }
+  .tabbar .tab .ico { width: 20px; height: 20px; font-size: 20px; }
+  .tabbar .tab-hint { position: static; transform: none; filter: none; opacity: 1; padding: 0; border: 0; background: none; box-shadow: none; font-size: 14px; color: inherit; }
+  .tabbar .tab-blob { background: var(--sea-mist); }
+  .toast { bottom: 32px; }
+
+  /* Logo, bell and back sit on the header instead of floating over the scroll */
+  .appbar { position: absolute; left: 0; right: 0; top: 0; margin: 0; padding: 20px 32px 0; }
+  .app .band { padding-top: 92px; }
+  .app .band h1 { font-size: 40px; }
+
+  /* Reading and form pages: one comfortable column, header text lined up with it */
+  .app:not(.wide) > .body { max-width: 680px; margin: 0 auto; }
+  .app:not(.wide) > .band:has(+ .body) { padding-left: calc(50% - 320px); padding-right: calc(50% - 320px); }
+  .app .band.who-band { padding-left: 32px; padding-right: 32px; }
+  .stick { position: static; }
+
+  /* Listeners: two to a row */
+  .app:has(#chips) > .band, .app:has(#chips) > .tools, .app:has(#chips) > .favs, .app:has(#chips) > .tools-row, .app:has(#chips) > .list { padding-left: 48px; padding-right: 48px; }
+  .app:has(#chips) .list { display: grid; grid-template-columns: 1fr 1fr; column-gap: 32px; align-content: start; padding-bottom: 64px; }
+
+  /* One listener: times on the left, what to expect and Book on the right */
+  .app:has(.who-band) > .body { max-width: 900px; }
+  .app:has(.who-band) #ready { display: grid; grid-template-columns: 1.5fr 1fr; grid-template-rows: repeat(5, auto) 1fr; column-gap: 40px; align-items: start; }
+  .app:has(.who-band) #ready > .facts-row, .app:has(.who-band) #ready > #aboutSec { grid-column: 1 / -1; }
+  .app:has(.who-band) #ready > .label:nth-of-type(1) { grid-area: 3 / 1; }
+  .app:has(.who-band) #days { grid-area: 4 / 1 / span 3; }
+  .app:has(.who-band) #ready > .label:nth-of-type(2) { grid-area: 3 / 2; }
+  .app:has(.who-band) #ready > .ticks { grid-area: 4 / 2; margin-top: 0; }
+  .app:has(.who-band) #ready > .stick { grid-area: 5 / 2; }
+
+  /* My sessions: calendar beside the list */
+  .app:has(#calDays) { display: grid; grid-template-columns: 380px minmax(0, 1fr); grid-template-rows: auto auto 1fr; align-content: start; column-gap: 24px; }
+  .app:has(#calDays) > .band { grid-column: 1 / -1; padding-left: 48px; }
+  .app:has(#calDays) > section.cal { grid-column: 1; grid-row: 2 / span 2; margin: 0; padding: 0 0 64px 48px; align-self: start; }
+  .app:has(#calDays) > .seg { grid-column: 2; grid-row: 2; margin: 0 48px 0 0; }
+  .app:has(#calDays) > .lists { grid-column: 2; grid-row: 3; padding: 0 48px 64px 0; }
+
+  /* Me: settings in two columns */
+  .app:has(.me) { display: grid; grid-template-columns: 1fr 1fr; align-content: start; column-gap: 8px; }
+  .app:has(.me) > * { grid-column: 1 / -1; }
+  .app:has(.me) > .band, .app:has(.me) > .facts { padding-left: 48px; padding-right: 48px; }
+  .app:has(.me) > .group { grid-column: auto; padding: 0 24px; align-self: start; }
+  .app:has(.me) > .group:nth-of-type(odd) { padding-left: 48px; }
+  .app:has(.me) > .group:nth-of-type(even) { padding-right: 48px; }
+
+  /* Booking: choose who and which day on the left, the time on the right */
+  .frame { max-width: 1040px; border-radius: 36px 36px 0 0; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); grid-auto-rows: min-content; column-gap: 24px; padding: 0 48px 140px; }
+  .frame > .glow { grid-column: 1 / -1; }
+  .frame > .topbar, .frame > .head { grid-column: 1 / -1; }
+  .frame > .card, .frame > .month-nav { grid-column: 1; }
+  .frame > .time { grid-column: 2; grid-row: 3 / span 3; align-self: start; margin-top: 14px; }
+}

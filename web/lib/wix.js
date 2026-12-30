@@ -21,8 +21,10 @@ function client() {
       modules: { services, staffMembers, availabilityTimeSlots, extendedBookings, bookings, redirects, members },
       auth: OAuthStrategy({ clientId, tokens: stored() }),
     });
-    if (!stored()) {
-      const tokens = await wix.auth.generateVisitorTokens();
+    // Renew once and keep it. Otherwise every request renews an expired token for itself
+    const kept = stored();
+    if (!kept || kept.accessToken.expiresAt * 1000 < Date.now() + 60000) {
+      const tokens = await wix.auth.generateVisitorTokens(kept);
       wix.auth.setTokens(tokens);
       save(tokens);
     }
@@ -33,7 +35,7 @@ function client() {
 
 export async function isSignedIn() { return (await client()).auth.loggedIn(); }
 
-export async function signIn(returnTo = '/sessions') {
+export async function signIn(returnTo = '/app') {
   const wix = await client();
   const data = wix.auth.generateOAuthData(`${location.origin}/auth/callback`, `${location.origin}${returnTo}`);
   localStorage.setItem(OAUTH, JSON.stringify(data));
@@ -50,7 +52,7 @@ export async function completeSignIn() {
   wix.auth.setTokens(tokens);
   save(tokens);
   localStorage.removeItem(OAUTH);
-  location.replace(data.originalUri || '/');
+  location.replace(data.originalUri || '/app');
 }
 
 export async function signOut() {

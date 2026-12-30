@@ -2,11 +2,11 @@
   "name": "Listenr",
   "short_name": "Listenr",
   "description": "Someone to listen. When you need it.",
-  "start_url": "/",
+  "start_url": "/app",
   "scope": "/",
   "display": "standalone",
-  "background_color": "#f7f8fb",
-  "theme_color": "#9dbbdb",
+  "background_color": "#ffffff",
+  "theme_color": "#ffffff",
   "icons": [
     {
       "src": "/images/listenr/apple-touch-icon.png",

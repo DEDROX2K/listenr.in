@@ -5,10 +5,11 @@ import { load } from '../lib/data';
 
 const SCREENS = {
   home: () => import('../client/home'),
-  desktop: () => import('../client/desktop'),
+  site: () => import('../client/site'),
   listeners: () => import('../client/listeners'),
   listener: () => import('../client/listener'),
   book: () => import('../client/book'),
+  schedule: () => import('../client/schedule'),
   sessions: () => import('../client/sessions'),
   me: () => import('../client/me'),
   signin: () => import('../client/signin'),
@@ -28,7 +29,7 @@ const SCREENS = {
 };
 
 // Screens that need listeners and free times from Wix before they can draw
-const NEEDS_DATA = new Set(['home', 'listeners', 'book', 'sessions', 'me', 'booked', 'listener']);
+const NEEDS_DATA = new Set(['home', 'listeners', 'schedule', 'book', 'sessions', 'me', 'booked', 'listener']);
 
 export default function ScreenScript({ name, tab, shared }) {
   useEffect(() => {

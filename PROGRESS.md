@@ -70,6 +70,40 @@ A brand new look for Listenr. Wix keeps doing the work behind the scenes: bookin
 - On computers, a button at the top left shows any page in a phone frame.
 - It is for design review, and should be removed before launch.
 
+### Step 11: Demo booking and computer layouts
+- Payment is skipped for now. Booking makes a demo session, saved only in your browser.
+- To switch real checkout back on, change one line in `web/lib/demo.js`.
+- On computers, the inner pages now have wide layouts and a menu at the top.
+- Pushed to the test site on 30 December 2026.
+
+### Step 12: Pitch page, app and design components
+- The front page now explains Listenr to visitors. The app starts at `/app`.
+- After signing in you land in the app. `app.listenr.in` will open it once that address is set up.
+- The app home is shorter, because the explaining moved to the front page.
+- Made-up customer stories were removed. Add real ones when you have them.
+- `/design` shows every design piece.
+- Pushed to the test site on 30 December 2026.
+
+### Step 13: app screens rebuilt in React with shadcn
+- Every app screen is now built from shadcn/ui, a free set of ready-made parts, in our colours.
+- Buttons and fields are bigger, for thumbs. The design page shows each part.
+- The front pitch page is unchanged. The old screen files are kept for now.
+- Listener cards and the "Pick a time" page are in React too. Their hours, scores, languages, topics and ₹399 price are made up (switch off in `web/lib/profiles.js`).
+- Pushed to the test site on 30 December 2026.
+
+### Step 14: your wireframes
+- Home now has "Talk now" and your next session. "Free soon" and the breathing exercise left Home.
+- The bottom bar is Home, Bookings, Pick a time, Listeners. "Me" is at the top of Home.
+- "Pick a time" shows listeners side by side, with "See all".
+- Ideas for the backend are in `BACKEND.md`.
+- Pushed to the test site on 30 December 2026.
+
+### Step 15: faster loading and a clean design
+- Pages were slow because each one asked Wix for everything again. The answers are now kept for a minute, and links no longer reload the whole page.
+- The old look (colours, fonts, sky pictures) is removed. Everything is plain shadcn, including the front page.
+- `/design` shows every part, Listenr’s own first. Change a part there and each screen that uses it changes.
+- Pushed to the test site on 30 December 2026.
+
 ## 5. What works and what is not tested
 
 | Works | Not tested yet |

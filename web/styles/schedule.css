@@ -1,0 +1,48 @@
+.week { display: flex; gap: 6px; margin-top: 18px; padding: 2px 16px; overflow-x: auto; scrollbar-width: none; }
+.week::-webkit-scrollbar { display: none; }
+.week button { flex: 0 0 calc((100% - 36px) / 7); min-width: 44px; height: 112px; padding-top: 18px; display: flex; flex-direction: column; align-items: center; gap: 10px; border-radius: 999px; background: rgba(255, 255, 255, .65); font-size: 12px; text-transform: uppercase; color: var(--ink-soft); }
+.week button b { width: 34px; height: 34px; border-radius: 50%; display: grid; place-items: center; font-size: 15px; font-weight: 500; color: var(--ink); }
+.week button[aria-pressed="true"] { background: #fff; border-radius: 18px; }
+.week button[aria-pressed="true"] b { background: var(--sea); color: #fff; }
+.week button:disabled { opacity: .45; cursor: default; }
+
+.timecard { margin: 16px 12px 0; padding: 14px; border-radius: 28px; background: #fff; border: 1px solid var(--line); }
+.time-head { display: flex; justify-content: space-between; align-items: center; gap: 8px; }
+.time-pill { display: flex; align-items: center; height: 46px; padding: 0 20px; border-radius: 999px; background: var(--pink-soft); font-size: 16px; font-variant-numeric: tabular-nums; white-space: nowrap; }
+.seg { display: flex; padding: 4px; border-radius: 999px; background: var(--pink-soft); }
+.seg button { width: 46px; height: 38px; border-radius: 999px; display: grid; place-items: center; font-size: 20px; }
+.seg button[aria-pressed="true"] { background: #fff; }
+
+.dial { position: relative; height: 210px; margin-top: 6px; touch-action: pan-y; cursor: grab; user-select: none; -webkit-user-select: none; overflow: hidden; }
+.dial svg { position: absolute; inset: 0; width: 100%; height: 100%; }
+#pBase, #pFree path, #pSel { fill: none; stroke-linecap: round; }
+#pBase { stroke: var(--line); stroke-width: 5; }
+#pFree path { stroke: var(--sea-soft); stroke-width: 9; }
+#pSel { stroke: var(--sea); stroke-width: 9; }
+#dot { fill: var(--sea); stroke: #fff; stroke-width: 3; }
+.dial .lbl { position: absolute; left: 0; top: 0; width: 48px; margin-left: -24px; text-align: center; font-size: 26px; line-height: 1; color: var(--ink-faint); }
+.dial .lbl.on { color: var(--ink); font-weight: 700; }
+.dial .lbl small { display: block; margin-top: 3px; font-size: 12px; font-weight: 400; color: var(--ink-soft); }
+.hint { position: absolute; left: 0; right: 0; bottom: 4px; text-align: center; font-size: 13px; color: var(--ink-soft); pointer-events: none; }
+.slots { height: 210px; margin-top: 6px; overflow-y: auto; display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; align-content: start; padding: 6px 2px; }
+.slots button { height: 44px; border-radius: 999px; background: var(--sea-mist); font-variant-numeric: tabular-nums; }
+.slots button[aria-pressed="true"] { background: var(--sea); color: #fff; font-weight: 700; }
+
+.who-free { margin-top: 18px; padding: 16px 0 calc(var(--tabbar-h) + 40px + var(--safe-b)); border-radius: 32px 32px 0 0; background: var(--pink-soft); min-height: 320px; }
+.free-head { display: flex; justify-content: space-between; align-items: center; padding: 0 20px; }
+.free-head h2 { font-size: 16px; }
+.free-head button { min-height: 36px; font-size: 14px; color: var(--pink-deep); font-weight: 700; }
+.row { display: flex; gap: 12px; padding: 12px 16px 4px; overflow-x: auto; scroll-snap-type: x mandatory; scroll-padding: 0 16px; scrollbar-width: none; }
+.row .lcard { flex: 0 0 88%; scroll-snap-align: start; }
+.row.only .lcard, .row.all .lcard { flex-basis: 100%; }
+.row.all { flex-direction: column; gap: 0; overflow: visible; }
+.row.all .lcard { flex-basis: auto; }
+.row .none { flex: 1; padding: 20px; text-align: center; color: var(--ink-soft); }
+
+@media (min-width: 900px) {
+  .app.sched { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); column-gap: 24px; align-content: start; }
+  .sched > .page-head { grid-column: 1 / -1; padding-left: 48px; }
+  .sched > .week { grid-column: 1; grid-row: 2; padding-left: 48px; padding-right: 0; }
+  .sched > .timecard { grid-column: 1; grid-row: 3; margin: 16px 0 64px 48px; align-self: start; }
+  .sched > .who-free { grid-column: 2; grid-row: 2 / span 2; margin: 18px 48px 64px 0; padding-bottom: 24px; border-radius: 32px; align-self: start; }
+}

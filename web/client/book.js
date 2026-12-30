@@ -1,6 +1,7 @@
 // Behaviour for the book screen, ported from docs/LISTENR-book.html
 import { LISTENERS as PEOPLE, SESSION_MINUTES, PRICE_LABEL, initials } from '../lib/data';
 import { checkout, isSignedIn, signIn } from '../lib/wix';
+import { SKIP_PAYMENT, addDemo } from '../lib/demo';
 
 export default function init() {
   const reduceMotion = matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -420,6 +421,11 @@ export default function init() {
     if (!slot) return;
     cta.classList.add('done');
     roll(document.getElementById('ctaText'), 'One moment…');
+    if (SKIP_PAYMENT) {
+      addDemo({ who: listener.rawName, start: slot.start, end: slot.end });
+      location.assign('/booked');
+      return;
+    }
     try {
       // Sign in first, so the booking shows up under My Sessions; the choice is kept
       if (!(await isSignedIn())) {

@@ -2,13 +2,12 @@
 // Design review tool, computers only: shows the current page inside a phone-sized frame.
 // The frame is a real 390px-wide window, so the page behaves as it would on a phone.
 import { useEffect, useRef, useState } from 'react';
+import { Monitor, Smartphone } from 'lucide-react';
+import { Button } from '@/components/ui/button';
 
 const CSS = `
-.vt-btn { position: fixed; z-index: 1001; top: 12px; left: 12px; display: none; align-items: center; gap: 8px; height: 40px; padding: 0 16px; border: 1px solid #e7e2da; border-radius: 999px; background: #fff; color: #253038; font: 700 13px/1 "Atkinson Hyperlegible Next", system-ui, sans-serif; box-shadow: 0 4px 16px rgba(40,45,40,.16); cursor: pointer; }
-.vt-btn i { font-size: 18px; color: #3b6b4a; }
-@media (min-width: 900px) and (hover: hover) and (pointer: fine) { .vt-btn { display: inline-flex; } }
-.vt-stage { position: fixed; inset: 0; z-index: 1000; overflow: hidden; background: #e9e4dc; }
-.vt-phone { position: absolute; left: 50%; top: 50%; width: 390px; height: 844px; border: 10px solid #1f2528; border-radius: 52px; overflow: hidden; background: #fbf6f0; box-shadow: 0 30px 80px rgba(30,35,40,.3); box-sizing: content-box; }
+.vt-stage { position: fixed; inset: 0; z-index: 1000; overflow: hidden; background: var(--muted); }
+.vt-phone { position: absolute; left: 50%; top: 50%; width: 390px; height: 844px; border: 10px solid var(--primary); border-radius: 52px; overflow: hidden; background: var(--background); box-shadow: 0 30px 80px rgba(30,35,40,.3); box-sizing: content-box; }
 .vt-phone iframe { width: 100%; height: 100%; border: 0; display: block; }
 `;
 
@@ -42,10 +41,9 @@ export default function ViewToggle() {
   return (
     <>
       <style dangerouslySetInnerHTML={{ __html: CSS }} />
-      <button className="vt-btn" onClick={toggle}>
-        <i className={`ph ph-${src ? 'desktop' : 'device-mobile'}`} aria-hidden="true" />
-        {src ? 'Computer view' : 'Phone view'}
-      </button>
+      <Button variant="outline" size="sm" onClick={toggle} className="fixed top-3 left-3 z-[1001] hidden min-[900px]:pointer-fine:inline-flex">
+        {src ? <Monitor /> : <Smartphone />}{src ? 'Computer view' : 'Phone view'}
+      </Button>
       {src && (
         <div className="vt-stage">
           <div className="vt-phone" style={{ transform: `translate(-50%, -50%) scale(${scale})` }}>

@@ -1,6 +1,7 @@
 // Behaviour for the sessions screen, ported from docs/LISTENR-bookings.html
 import { PRICE_LABEL, initials, mySessions, canJoin, timeRange } from '../lib/data';
 import { isSignedIn, signIn, cancelBooking } from '../lib/wix';
+import { cancelDemo, hasDemo } from '../lib/demo';
 
 export default async function init() {
   const { lenis, toast, reduceMotion } = window.Listenr;
@@ -13,7 +14,7 @@ export default async function init() {
   const now = new Date();
   const at = (days, h, m = 0) => { const d = new Date(now); d.setDate(d.getDate() + days); d.setHours(h, m, 0, 0); return d; };
     const FEELS = [['smiley-sad', 'Heavier'], ['smiley-meh', 'The same'], ['smiley', 'Lighter'], ['smiley-wink', 'Much lighter']];
-  const signedIn = await isSignedIn();
+  const signedIn = (await isSignedIn()) || hasDemo();
   let calls = await mySessions();
   if (new URLSearchParams(location.search).has('booked')) toast('You’re booked', 'check-circle');
 
@@ -290,7 +291,8 @@ export default async function init() {
       const li = lists.querySelector(`.row[data-id="${c.id}"]`)?.closest('li');
       const finish = async () => {
         try {
-          await cancelBooking(c.id, c.revision);
+          if (c.id.startsWith('demo-')) cancelDemo(c.id);
+        else await cancelBooking(c.id, c.revision);
           c.status = 'cancelled';
           toast('Session cancelled', 'calendar-x');
         } catch (error) {

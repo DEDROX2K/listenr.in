@@ -6,7 +6,7 @@ export default function init() {
   let i = 0;
   done(); // seen once is enough
   next.addEventListener('click', () => {
-    if (i === slides.length - 1) return location.assign('/');
+    if (i === slides.length - 1) return location.assign('/app');
     i++;
     slides.forEach((s, n) => { s.hidden = n !== i; });
     pips.forEach((p, n) => p.classList.toggle('on', n === i));

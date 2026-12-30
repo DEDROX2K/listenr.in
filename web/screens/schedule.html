@@ -1,0 +1,31 @@
+<div class="app soft sched">
+  <div class="appbar"><a class="round" id="back" href="/app" aria-label="Back"><i class="ph ph-caret-left"></i></a></div>
+
+  <header class="page-head">
+    <h1>Schedule a session</h1>
+    <p>Choose the day and time you want the call.</p>
+  </header>
+
+  <div class="week" id="week" role="group" aria-label="Day" data-lenis-prevent></div>
+
+  <section class="timecard" aria-label="Time">
+    <div class="time-head">
+      <output class="time-pill" id="pill">–</output>
+      <div class="seg" role="group" aria-label="View">
+        <button id="asDial" aria-pressed="true" aria-label="Dial view"><i class="ph ph-gauge"></i></button>
+        <button id="asList" aria-pressed="false" aria-label="List view"><i class="ph ph-list"></i></button>
+      </div>
+    </div>
+    <div class="dial" id="dial" tabindex="0" role="slider" aria-label="Start time">
+      <svg id="curve" aria-hidden="true"><path id="pBase"/><g id="pFree"></g><path id="pSel"/><circle id="dot" r="13"/></svg>
+      <div id="hours" aria-hidden="true"></div>
+      <p class="hint">Drag to choose your time · green is free</p>
+    </div>
+    <div class="slots" id="slots" hidden data-lenis-prevent></div>
+  </section>
+
+  <section class="who-free" aria-labelledby="freeH">
+    <div class="free-head"><h2 id="freeH">Available listeners</h2><button id="all" aria-pressed="false">See all</button></div>
+    <div class="row" id="people" aria-live="polite" data-lenis-prevent-horizontal></div>
+  </section>
+</div>
